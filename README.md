@@ -12,8 +12,11 @@ Site web de portfolio monopage (single-page), sobre, rapide et 100 % responsive 
 ## Sections du portfolio
 
 1. **Accueil (`#accueil`)** : présentation rapide, badges de spécialités (*Infrastructure & Réseaux*, *Administration Systèmes*, *Support IT N1/N2*) et accès directs.
-2. **Présentation (`#presentation`)** : 4 cartes d'identité, bloc *À propos de moi*, frise du parcours académique (BTS SIO SISR, 1re année BTS CIM, Bac STI2D ITEC) et certifications Cisco.
-3. **Mon Stage en Entreprise (`#stage`)** : stage chez **SAS SUVAI** (Tremblay-en-France), environnement technique et 3 missions principales (gestion du parc, mise à disposition des services, support N1/N2).
+2. **Présentation (`#presentation`)** : 4 cartes d'identité, bloc *À propos de moi*, frise du parcours académique (BTS SIO SISR, 1re année BTS CIM, Bac STI2D ITEC) et certifications vérifiées :
+   - **CNIL — L'Atelier RGPD** (6/6 modules validés, scores 84 % à 100 %, attestations officielles consultables dans `docs/certifications/`).
+   - **ANSSI — MOOC SecNumacadémie** (Modules 1 & 2 validés à 92 %, justificatif consultable).
+   - **Cisco Networking Academy** (*Introduction à la cybersécurité* & *Adressage du réseau et dépannage de base*).
+3. **Mon Stage en Entreprise (`#stage`)** : stage chez **SAS SUVAI** (Tremblay-en-France), environnement technique, 3 missions principales et accès direct au **site vitrine HTTPS du restaurant SUVAI** ([https://mhksho.github.io/suvai-restaurant/](https://mhksho.github.io/suvai-restaurant/)).
 4. **Épreuves BTS SIO — Session 2027 (`#epreuves`)** :
    - **Épreuve E5** : Tableau de synthèse avec boutons *Ouvrir le PDF* et *Télécharger*.
    - **Épreuve E6** : onglets interactifs **Réseau** et **Système** avec résumés techniques et fiches PDF téléchargeables.
@@ -42,7 +45,8 @@ portfolio-bts-sio-sisr/
 ├── style.css                   # Thème sombre professionnel et responsive
 ├── script.js                   # ScrollSpy, menu burger, onglets E6, modale veille, formulaire
 ├── README.md                   # Documentation du projet
-└── docs/                       # Dossier des documents PDF (à remplacer par vos PDF finaux)
+└── docs/                       # Dossier des documents PDF & attestations
+    ├── certifications/         # Justificatifs officiels (CNIL L'Atelier RGPD & ANSSI SecNumacadémie)
     ├── e5-synthese.pdf
     ├── e6-reseau.pdf
     ├── e6-systeme.pdf
