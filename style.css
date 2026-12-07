@@ -457,6 +457,66 @@ textarea {
   gap: 0.9rem;
 }
 
+/* Barre horizontale discrète : Plan de présentation rapide */
+.hero-plan {
+  margin-top: 2.25rem;
+  padding-top: 1.45rem;
+  border-top: 1px solid rgba(51, 65, 85, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.hero-plan-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.hero-plan-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.plan-pill {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  transition: border-color var(--transition), color var(--transition),
+    background-color var(--transition), transform var(--transition);
+}
+
+.plan-pill:hover,
+.plan-pill:focus-visible {
+  color: var(--accent-hover);
+  border-color: rgba(34, 211, 238, 0.5);
+  background-color: var(--accent-soft);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.hosting-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #34D399;
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+}
+
 /* --------------------------------------------------------------------------
    4. Structure commune des sections
    -------------------------------------------------------------------------- */
