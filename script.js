@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1140) {
+      if (window.innerWidth > 1180) {
         closeMobileMenu();
       }
     });
@@ -84,6 +84,26 @@ document.addEventListener("DOMContentLoaded", function () {
     setActiveNavLink(currentId);
   }
 
+  const siteHeader = document.getElementById("top-header");
+  const scrollProgress = document.getElementById("scroll-progress");
+
+  function updateScrollDecorations() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+    // Navbar glassmorphism lumineuse dès qu'on scrolle
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollTop > 16);
+    }
+
+    // Barre de progression de lecture cyan en haut de fenêtre
+    if (scrollProgress) {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(Math.max(scrollTop / scrollable, 0), 1) : 0;
+      scrollProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+  }
+
   let scrollTicking = false;
   window.addEventListener(
     "scroll",
@@ -91,6 +111,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!scrollTicking) {
         window.requestAnimationFrame(function () {
           updateActiveSectionOnScroll();
+          updateScrollDecorations();
           scrollTicking = false;
         });
         scrollTicking = true;
@@ -101,6 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Initialisation au chargement
   updateActiveSectionOnScroll();
+  updateScrollDecorations();
 
   /* ------------------------------------------------------------------------
      3. ONGLETS INTERACTIFS (ÉPREUVE E6 & VEILLE TECH / JURIDIQUE)
@@ -128,6 +150,11 @@ document.addEventListener("DOMContentLoaded", function () {
       groupPanels.forEach(function (panel) {
         const shouldShow = panel.id === "panel-" + targetKey;
         panel.hidden = !shouldShow;
+        if (shouldShow) {
+          panel.querySelectorAll(".reveal").forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
       });
     });
   });
@@ -245,13 +272,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     atelierModal.hidden = false;
     document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(function () {
+      atelierModal.classList.add("is-open");
+    });
     if (closeAtelierTop) closeAtelierTop.focus();
   }
 
   function closeAtelierModal() {
     if (!atelierModal || atelierModal.hidden) return;
-    atelierModal.hidden = true;
+    atelierModal.classList.remove("is-open");
     document.body.style.overflow = "";
+    window.setTimeout(function () {
+      atelierModal.hidden = true;
+    }, 200);
     if (lastAtelierTrigger) {
       lastAtelierTrigger.focus();
       lastAtelierTrigger = null;
@@ -285,36 +318,42 @@ document.addEventListener("DOMContentLoaded", function () {
     "ad-pme": {
       meta: "CERT-FR / ANSSI • Octobre 2026",
       title: "Durcissement Active Directory en PME : réduire la surface d'attaque Windows Server",
+      sourceUrl: "https://www.cert.ssi.gouv.fr/",
       summary:
         "En 2026, Active Directory reste la cible prioritaire lors des compromissions de réseaux d'entreprise en raison de droits trop permissifs et de comptes de service peu surveillés. Les recommandations du CERT-FR insistent sur la séparation stricte des comptes d'administration (modèle en tiers), l'activation de l'authentification multifacteur (MFA) sur les accès distants et l'application rapide des correctifs Windows Server. La mise en œuvre du principe du moindre privilège sur les partages SMB/NTFS et la journalisation des événements critiques permettent de détecter plus tôt toute élévation de privilèges. Pour une PME, ces mesures simples réduisent fortement le risque de compromission totale du domaine."
     },
     "backup-321": {
       meta: "Sécurité & Sauvegarde • Septembre 2026",
       title: "De la règle 3-2-1 au modèle 3-2-1-1-0 face aux ransomwares modernes",
+      sourceUrl: "https://www.it-connect.fr/",
       summary:
         "Face aux ransomwares qui ciblent désormais en priorité les consoles et dépôts de sauvegarde accessibles sur le réseau, la règle classique 3-2-1 (3 copies, 2 supports différents, 1 copie hors site) ne suffit plus à elle seule. Le standard 3-2-1-1-0 ajoute deux garanties essentielles : au moins 1 copie hors ligne ou immuable (impossible à chiffrer ou supprimer même avec un compte administrateur compromis) et 0 erreur vérifiée grâce à des tests de restauration planifiés. En environnement PME, coupler un serveur de fichiers Windows Server avec un NAS dédié et une sauvegarde externalisée immuable assure une reprise d'activité rapide sans céder à l'extorsion."
     },
     "cisco-vlan": {
-      meta: "Réseaux & Cisco • Juillet 2026",
+      meta: "Réseaux & Cisco • ANSSI • Juillet 2026",
       title: "Failles critiques sur équipements réseau et importance de la segmentation VLAN",
+      sourceUrl: "https://cyber.gouv.fr/",
       summary:
         "Les bulletins de sécurité publiés en 2026 rappellent que les interfaces web d'administration et services exposés sur les switchs, routeurs et pare-feu constituent des points d'entrée très recherchés par les attaquants. Au-delà de la mise à jour régulière des firmwares Cisco IOS et de la désactivation des protocoles non chiffrés (Telnet, HTTP), l'architecture réseau joue un rôle déterminant. La création d'un VLAN d'administration dédié, distinct des VLAN utilisateurs et serveurs, combinée à des règles de filtrage (ACL / pare-feu) sur le routage Inter-VLAN, limite efficacement la propagation latérale en cas de poste compromis."
     },
     "cnil-72h": {
       meta: "Veille Juridique • CNIL • Article 33 RGPD",
       title: "Notification de violation de données sous 72h à la CNIL",
+      sourceUrl: "https://www.cnil.fr/",
       summary:
         "Selon l'article 33 du RGPD, toute entreprise victime d'une violation de données à caractère personnel (cyberattaque, ransomware, fuite ou perte de matériel) doit notifier la CNIL dans un délai maximal de 72 heures après en avoir pris connaissance, dès qu'il existe un risque pour les droits et libertés des personnes. La notification détaille la nature de la violation, les catégories de données impactées et les mesures correctives engagées. En cas de risque élevé, les personnes concernées doivent également être informées directement."
     },
     "rgpd-art32": {
       meta: "Veille Juridique • CNIL / Légifrance • Article 32 RGPD",
       title: "Article 32 du RGPD : obligations de sécurité des données personnelles",
+      sourceUrl: "https://www.cnil.fr/",
       summary:
         "L'article 32 du RGPD impose aux responsables de traitement et sous-traitants de mettre en œuvre des mesures techniques et organisationnelles adaptées aux risques afin de garantir la confidentialité, l'intégrité, la disponibilité et la résilience des systèmes d'information. Pour un administrateur SISR, cela implique notamment le chiffrement des données sensibles, la gestion stricte des droits d'accès (Active Directory, NTFS/SMB) selon le principe du moindre privilège et des sauvegardes régulièrement testées pour rétablir rapidement l'accès aux données."
     },
     "cnil-sanctions": {
       meta: "Veille Juridique • CNIL • Sanctions PME",
       title: "Sanctions CNIL contre les PME : défaut de sécurité et mots de passe faibles",
+      sourceUrl: "https://www.cnil.fr/",
       summary:
         "Les décisions rendues par la CNIL montrent que les PME font l'objet de mises en demeure et de sanctions financières lorsqu'une violation de données révèle des négligences élémentaires de sécurité. Les manquements les plus courants concernent des mots de passe trop faibles ou partagés, l'absence de correctifs sur des serveurs exposés, l'absence de chiffrement ou des droits trop permissifs sur les partages. L'application de GPO rigoureuses, la journalisation et une sauvegarde 3-2-1 protègent l'entreprise tant sur le plan technique que réglementaire."
     }
@@ -324,6 +363,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const veilleModalMeta = document.getElementById("veille-modal-meta");
   const veilleModalTitle = document.getElementById("veille-modal-title");
   const veilleModalContent = document.getElementById("veille-modal-content");
+  const veilleModalSource = document.getElementById("veille-modal-source");
   const closeVeilleTop = document.getElementById("close-veille-modal");
   const closeVeilleBottom = document.getElementById("close-veille-modal-btn");
   const articleButtons = document.querySelectorAll(".article-btn");
@@ -338,16 +378,25 @@ document.addEventListener("DOMContentLoaded", function () {
     if (veilleModalMeta) veilleModalMeta.textContent = data.meta;
     if (veilleModalTitle) veilleModalTitle.textContent = data.title;
     if (veilleModalContent) veilleModalContent.textContent = data.summary;
+    if (veilleModalSource && data.sourceUrl) {
+      veilleModalSource.href = data.sourceUrl;
+    }
 
     veilleModal.hidden = false;
     document.body.style.overflow = "hidden";
+    window.requestAnimationFrame(function () {
+      veilleModal.classList.add("is-open");
+    });
     if (closeVeilleTop) closeVeilleTop.focus();
   }
 
   function closeVeilleModal() {
     if (!veilleModal || veilleModal.hidden) return;
-    veilleModal.hidden = true;
+    veilleModal.classList.remove("is-open");
     document.body.style.overflow = "";
+    window.setTimeout(function () {
+      veilleModal.hidden = true;
+    }, 200);
     if (lastTriggerButton) {
       lastTriggerButton.focus();
       lastTriggerButton = null;
@@ -444,5 +493,178 @@ document.addEventListener("DOMContentLoaded", function () {
       contactSuccess.hidden = false;
       contactForm.reset();
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. APPARITION FLUIDE AU SCROLL (SCROLL REVEAL + STAGGER)
+     ------------------------------------------------------------------------ */
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealTargets = document.querySelectorAll(
+      "main .section-header, main .card, main .roadmap-header"
+    );
+
+    revealTargets.forEach(function (el) {
+      el.classList.add("reveal");
+      // Léger décalage progressif (stagger) entre les cartes d'une même grille
+      const parent = el.parentElement;
+      if (parent && el.classList.contains("card")) {
+        const siblings = Array.from(parent.children).filter(function (child) {
+          return child.classList.contains("card");
+        });
+        const idx = siblings.indexOf(el);
+        if (idx > 0) {
+          el.style.setProperty("--reveal-delay", Math.min(idx * 70, 280) + "ms");
+        }
+      }
+    });
+
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+    );
+
+    revealTargets.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. CANVAS RÉSEAU ANIMÉ SUBTIL DANS LE HERO (#accueil) — 60 FPS
+     ------------------------------------------------------------------------ */
+  const heroCanvas = document.getElementById("hero-network-canvas");
+  const heroSection = document.getElementById("accueil");
+
+  if (heroCanvas && heroSection && !prefersReducedMotion) {
+    const ctx = heroCanvas.getContext("2d");
+    if (ctx) {
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      let rafId = null;
+      let heroVisible = true;
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      function initCanvas() {
+        const rect = heroSection.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        heroCanvas.width = Math.floor(width * dpr);
+        heroCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = width < 720 ? 22 : 42;
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.34,
+            vy: (Math.random() - 0.5) * 0.34,
+            r: 1.5 + Math.random() * 1.4
+          });
+        }
+      }
+
+      function drawFrame() {
+        if (!heroVisible) {
+          rafId = null;
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const maxDist = width < 720 ? 115 : 148;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Légère attraction/réaction au survol souris
+          if (mouse.active) {
+            const dxm = mouse.x - n.x;
+            const dym = mouse.y - n.y;
+            const dm = Math.hypot(dxm, dym);
+            if (dm < 170 && dm > 1) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle =
+                "rgba(34, 211, 238, " + ((1 - dm / 170) * 0.24).toFixed(3) + ")";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          // Liaisons réseau entre nœuds proches
+          for (let j = i + 1; j < nodes.length; j++) {
+            const o = nodes[j];
+            const dx = n.x - o.x;
+            const dy = n.y - o.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.16;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(o.x, o.y);
+              ctx.strokeStyle = "rgba(6, 182, 212, " + alpha.toFixed(3) + ")";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          // Nœud cyan discret
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(34, 211, 238, 0.42)";
+          ctx.fill();
+        }
+
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+
+      heroSection.addEventListener("mousemove", function (e) {
+        const rect = heroSection.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+
+      heroSection.addEventListener("mouseleave", function () {
+        mouse.active = false;
+      });
+
+      window.addEventListener("resize", initCanvas);
+
+      if ("IntersectionObserver" in window) {
+        const heroObserver = new IntersectionObserver(
+          function (entries) {
+            heroVisible = entries[0].isIntersecting;
+            if (heroVisible && !rafId) {
+              rafId = window.requestAnimationFrame(drawFrame);
+            }
+          },
+          { threshold: 0.05 }
+        );
+        heroObserver.observe(heroSection);
+      }
+
+      initCanvas();
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
   }
 });

@@ -20,6 +20,9 @@
 </head>
 <body>
 
+  <!-- Barre de progression de lecture en haut de fenêtre -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- =========================================================
        BARRE DE NAVIGATION FIXE EN HAUT
        ========================================================= -->
@@ -44,11 +47,12 @@
         <span class="burger-line"></span>
       </button>
 
-      <!-- 9 liens de navigation -->
+      <!-- 10 liens de navigation compacts -->
       <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
         <ul class="nav-list">
           <li><a href="#accueil" class="nav-link active" data-section="accueil">Accueil</a></li>
           <li><a href="#presentation" class="nav-link" data-section="presentation">Présentation</a></li>
+          <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
           <li><a href="#stage" class="nav-link" data-section="stage">Stage</a></li>
           <li><a href="#epreuves" class="nav-link" data-section="epreuves">Épreuves</a></li>
           <li><a href="#ateliers" class="nav-link" data-section="ateliers">Ateliers Pro</a></li>
@@ -68,6 +72,8 @@
          ========================================================= -->
     <section id="accueil" class="hero scroll-mt-20">
       <div class="hero-grid-bg" aria-hidden="true"></div>
+      <canvas id="hero-network-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-halo" aria-hidden="true"></div>
       <div class="container hero-inner">
         <span class="hero-badge">
           <span class="status-dot" aria-hidden="true"></span>
@@ -131,20 +137,6 @@
               études et de mes stages en entreprise, j'occupe un emploi étudiant chez Carrefour qui
               m'a permis de développer rigueur, autonomie et sens du service.
             </p>
-
-            <div class="certifications-box">
-              <h4 class="sub-heading">Certifications Cisco</h4>
-              <ul class="cert-list">
-                <li>
-                  <span class="cert-dot" aria-hidden="true"></span>
-                  Introduction à la cybersécurité
-                </li>
-                <li>
-                  <span class="cert-dot" aria-hidden="true"></span>
-                  Adressage du réseau et dépannage de base
-                </li>
-              </ul>
-            </div>
           </div>
 
           <div class="card timeline-card">
@@ -202,11 +194,14 @@
           </article>
 
           <article class="card synoptique-card">
-            <span class="exam-label">Établissement</span>
+            <span class="exam-label">Établissement &bull; CFA certifié Qualiopi</span>
             <h3 class="card-heading">Mon école : INGETIS Paris</h3>
             <p class="card-text">
               École d'ingénierie informatique préparant au <strong>BTS SIO option SISR (Session 2027)</strong>
               en formation initiale (cours lundi, mardi et un mercredi sur deux).
+            </p>
+            <p class="school-meta">
+              <strong>Campus :</strong> 62 bis rue Gay-Lussac, 75005 Paris &bull; <strong>CFA certifié Qualiopi</strong>
             </p>
             <ul class="school-highlights">
               <li>Travaux pratiques sur équipements Cisco, Windows Server, Active Directory et virtualisation VMware.</li>
@@ -215,17 +210,96 @@
             </ul>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Certifications vérifiées issues des TP BTS SIO -->
+    <!-- =========================================================
+         3. CERTIFICATIONS — OPTION EF3
+         ========================================================= -->
+    <section id="certifications" class="section section-alt scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Option EF3 &bull; Organismes certifiants</span>
+          <h2 class="section-title">Certifications — Option EF3</h2>
+          <p class="section-subtitle">
+            Certifications et attestations officielles obtenues auprès d'organismes reconnus (Cisco, CNIL, ANSSI).
+          </p>
+        </div>
+
+        <!-- 2 certifications Cisco Networking Academy -->
+        <div class="grid-2 cisco-certs-grid">
+          <article class="card cert-badge-card">
+            <div class="cert-card-top">
+              <div class="cert-org">
+                <span class="org-emblem org-cisco" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="14" x2="4" y2="10"/>
+                    <line x1="8" y1="16" x2="8" y2="8"/>
+                    <line x1="12" y1="18" x2="12" y2="6"/>
+                    <line x1="16" y1="16" x2="16" y2="8"/>
+                    <line x1="20" y1="14" x2="20" y2="10"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="org-name">Cisco Networking Academy</span>
+                  <span class="org-sigle">CISCO</span>
+                </div>
+              </div>
+              <span class="status-badge status-valid">Validée</span>
+            </div>
+            <h3 class="card-heading">Introduction à la cybersécurité</h3>
+            <p class="card-text">
+              Fondamentaux de la cybersécurité, menaces courantes, protection des données et bonnes
+              pratiques de défense des réseaux et systèmes.
+            </p>
+          </article>
+
+          <article class="card cert-badge-card">
+            <div class="cert-card-top">
+              <div class="cert-org">
+                <span class="org-emblem org-cisco" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="14" x2="4" y2="10"/>
+                    <line x1="8" y1="16" x2="8" y2="8"/>
+                    <line x1="12" y1="18" x2="12" y2="6"/>
+                    <line x1="16" y1="16" x2="16" y2="8"/>
+                    <line x1="20" y1="14" x2="20" y2="10"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="org-name">Cisco Networking Academy</span>
+                  <span class="org-sigle">CISCO</span>
+                </div>
+              </div>
+              <span class="status-badge status-valid">Validée</span>
+            </div>
+            <h3 class="card-heading">Adressage du réseau et dépannage de base</h3>
+            <p class="card-text">
+              Adressage IPv4, sous-réseaux, connectivité réseau locale et méthodologie de diagnostic
+              et dépannage d'incidents réseau.
+            </p>
+          </article>
+        </div>
+
+        <!-- Blocs CNIL & ANSSI avec justificatifs officiels -->
         <div class="verified-certs-grid">
           <article class="card cert-detail-card">
             <div class="cert-card-top">
-              <div>
-                <span class="exam-label">CNIL &bull; Attestations officielles</span>
-                <h3 class="card-heading">L'Atelier RGPD — 6 modules validés</h3>
+              <div class="cert-org">
+                <span class="org-emblem org-cnil" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="org-name">CNIL &bull; Nov. – Déc. 2025</span>
+                  <span class="org-sigle">CNIL</span>
+                </div>
               </div>
-              <span class="cert-date-tag">Nov. – Déc. 2025</span>
+              <span class="status-badge status-valid">Validée</span>
             </div>
+            <h3 class="card-heading">L'Atelier RGPD — 6 modules validés</h3>
             <p class="card-text">
               Parcours complet de sensibilisation à la protection des données personnelles validé
               auprès de la CNIL (scores de 84 % à 100 %).
@@ -278,12 +352,21 @@
 
           <article class="card cert-detail-card">
             <div class="cert-card-top">
-              <div>
-                <span class="exam-label">ANSSI &bull; Cybersécurité</span>
-                <h3 class="card-heading">MOOC SecNumacadémie</h3>
+              <div class="cert-org">
+                <span class="org-emblem org-anssi" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="org-name">ANSSI &bull; Cybersécurité</span>
+                  <span class="org-sigle">ANSSI</span>
+                </div>
               </div>
-              <span class="cert-date-tag">Modules 1 &amp; 2</span>
+              <span class="status-badge status-valid">Validée</span>
             </div>
+            <h3 class="card-heading">MOOC SecNumacadémie — Modules 1 &amp; 2 (92 %)</h3>
             <p class="card-text">
               Initiation à la sécurité des systèmes d'information délivrée par l'ANSSI : premiers
               modules validés avec un score de 92 % chacun.
@@ -314,9 +397,9 @@
     </section>
 
     <!-- =========================================================
-         3. MON STAGE EN ENTREPRISE
+         4. MON STAGE EN ENTREPRISE
          ========================================================= -->
-    <section id="stage" class="section section-alt scroll-mt-20">
+    <section id="stage" class="section scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Expérience professionnelle</span>
@@ -348,13 +431,12 @@
             <span class="tile-label">Environnement technique</span>
             <div class="badge-group">
               <span class="tech-badge">Windows 10/11</span>
-              <span class="tech-badge">Windows Server</span>
-              <span class="tech-badge">Active Directory</span>
-              <span class="tech-badge">VMware</span>
-              <span class="tech-badge">Switchs &amp; Routeurs</span>
-              <span class="tech-badge">Ticketing (GLPI)</span>
+              <span class="tech-badge">Réseau LAN &amp; Wi-Fi</span>
+              <span class="tech-badge">Imprimantes &amp; périphériques</span>
               <span class="tech-badge">Prise en main à distance</span>
-              <span class="tech-badge">Réseau LAN / RJ45</span>
+              <span class="tech-badge">Suivi d'incidents</span>
+              <span class="tech-badge">HTML5 / CSS3 / JS</span>
+              <span class="tech-badge">Déploiement HTTPS</span>
             </div>
           </div>
         </div>
@@ -374,8 +456,8 @@
             <span class="mission-num">02</span>
             <h3 class="card-heading">Mise à disposition des services</h3>
             <p class="card-text">
-              Création et gestion des comptes utilisateurs et droits d'accès, configuration des
-              dossiers partagés et imprimantes réseau, accompagnement des utilisateurs.
+              Paramétrage des postes et comptes utilisateurs, partage de fichiers et d'imprimantes
+              sur le réseau local, accompagnement des collaborateurs et mise en ligne du site vitrine.
             </p>
           </article>
 
@@ -426,9 +508,9 @@
     </section>
 
     <!-- =========================================================
-         4. ÉPREUVES BTS SIO — SESSION 2027
+         5. ÉPREUVES BTS SIO — SESSION 2027
          ========================================================= -->
-    <section id="epreuves" class="section scroll-mt-20">
+    <section id="epreuves" class="section section-alt scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Examen BTS SIO</span>
@@ -613,9 +695,9 @@
     </section>
 
     <!-- =========================================================
-         5. ATELIERS PROFESSIONNELS
+         6. ATELIERS PROFESSIONNELS
          ========================================================= -->
-    <section id="ateliers" class="section section-alt scroll-mt-20">
+    <section id="ateliers" class="section scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Travaux pratiques SISR</span>
@@ -706,9 +788,9 @@
     </section>
 
     <!-- =========================================================
-         6. COMPÉTENCES & CV
+         7. COMPÉTENCES & CV
          ========================================================= -->
-    <section id="competences" class="section scroll-mt-20">
+    <section id="competences" class="section section-alt scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Savoir-faire</span>
@@ -828,9 +910,9 @@
     </section>
 
     <!-- =========================================================
-         7. DOCUMENTATION TECHNIQUE
+         8. DOCUMENTATION TECHNIQUE
          ========================================================= -->
-    <section id="documentation" class="section section-alt scroll-mt-20">
+    <section id="documentation" class="section scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Procédures &amp; Guides</span>
@@ -896,9 +978,9 @@
     </section>
 
     <!-- =========================================================
-         8. VEILLE TECHNOLOGIQUE & JURIDIQUE
+         9. VEILLE TECHNOLOGIQUE & JURIDIQUE
          ========================================================= -->
-    <section id="veille" class="section scroll-mt-20">
+    <section id="veille" class="section section-alt scroll-mt-20">
       <div class="container">
         <div class="veille-top-bar">
           <div class="section-header" style="margin-bottom: 0;">
@@ -1105,9 +1187,9 @@
     </section>
 
     <!-- =========================================================
-         9. BILAN & CONTACT
+         10. BILAN & CONTACT
          ========================================================= -->
-    <section id="contact" class="section section-alt scroll-mt-20">
+    <section id="contact" class="section scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Échanger</span>
@@ -1120,26 +1202,71 @@
             <span class="bilan-tag">01 &bull; Terrain</span>
             <h3 class="card-heading">Support N1/N2</h3>
             <p class="card-text">
-              Autonomie sur la prise en charge des tickets, le diagnostic structuré et
-              l'accompagnement quotidien des utilisateurs.
+              Autonomie sur la prise en charge des incidents, le diagnostic structuré et
+              l'accompagnement quotidien des utilisateurs en PME.
             </p>
           </article>
           <article class="card bilan-card">
             <span class="bilan-tag">02 &bull; Infrastructure</span>
             <h3 class="card-heading">Administration Systèmes &amp; Réseaux</h3>
             <p class="card-text">
-              Mise en pratique concrète de Windows Server, Active Directory, de la virtualisation
-              VMware et de la gestion du réseau local.
+              Mise en pratique en formation et en entreprise : postes Windows, réseau local,
+              Windows Server / AD, virtualisation VMware et déploiement web HTTPS.
             </p>
           </article>
           <article class="card bilan-card">
-            <span class="bilan-tag">03 &bull; Projet pro</span>
-            <h3 class="card-heading">Objectif : devenir Administrateur Systèmes et Réseaux</h3>
+            <span class="bilan-tag">03 &bull; Engagement</span>
+            <h3 class="card-heading">Rigueur &amp; Sens du service</h3>
             <p class="card-text">
-              Poursuivre ma montée en compétence sur les infrastructures résilientes, la sécurité
-              et l'automatisation des tâches d'administration.
+              Sens de l'organisation et fiabilité renforcés par mes stages chez SAS SUVAI et mon
+              emploi étudiant chez Carrefour Villepinte.
             </p>
           </article>
+        </div>
+
+        <!-- Feuille de route : Projet professionnel en 3 étapes -->
+        <div class="roadmap-wrapper">
+          <div class="roadmap-header">
+            <span class="exam-label">Objectif professionnel</span>
+            <h3 class="roadmap-heading">Feuille de route en 3 étapes</h3>
+          </div>
+          <div class="grid-3 roadmap-grid">
+            <article class="card roadmap-card">
+              <div class="roadmap-top">
+                <span class="roadmap-step">Étape 01</span>
+                <span class="roadmap-horizon">Court terme &bull; 2027</span>
+              </div>
+              <h4 class="card-heading">Valider le BTS SIO SISR</h4>
+              <p class="card-text">
+                Valider mon BTS SIO option SISR (épreuves E5 &amp; E6) et consolider mes bases
+                systèmes/réseaux.
+              </p>
+            </article>
+
+            <article class="card roadmap-card">
+              <div class="roadmap-top">
+                <span class="roadmap-step">Étape 02</span>
+                <span class="roadmap-horizon">Moyen terme &bull; 2027 – 2029</span>
+              </div>
+              <h4 class="card-heading">Poursuite d'études en alternance</h4>
+              <p class="card-text">
+                Poursuivre en Bachelor ou Licence Pro Systèmes, Réseaux &amp; Cybersécurité en
+                alternance.
+              </p>
+            </article>
+
+            <article class="card roadmap-card roadmap-card-highlight">
+              <div class="roadmap-top">
+                <span class="roadmap-step">Étape 03</span>
+                <span class="roadmap-horizon">Long terme</span>
+              </div>
+              <h4 class="card-heading">Administrateur Systèmes &amp; Réseaux</h4>
+              <p class="card-text">
+                Devenir Administrateur Systèmes et Réseaux confirmé, spécialisé en infrastructures
+                résilientes et sécurité PME.
+              </p>
+            </article>
+          </div>
         </div>
 
         <!-- Coordonnées directes + Formulaire de contact -->
@@ -1309,7 +1436,16 @@
       <div class="modal-body">
         <p id="veille-modal-content" class="card-text"></p>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer modal-footer-between">
+        <a
+          id="veille-modal-source"
+          href="https://www.cert.ssi.gouv.fr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm source-link-btn"
+        >
+          Consulter la source officielle &#8599;
+        </a>
         <button type="button" class="btn btn-secondary btn-sm" id="close-veille-modal-btn">
           Fermer
         </button>
