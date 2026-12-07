@@ -1,11 +1,10 @@
 /* ==========================================================================
    Portfolio BTS SIO SISR — Interactions JavaScript (Vanilla JS)
    1. Menu burger mobile
-   2. Détection fiable de la section active au scroll (getBoundingClientRect <= 120)
-   3. Onglets interactifs (Épreuve E6 & Veille Technologique / Juridique)
-   4. Modale détaillée des Ateliers Professionnels (A1–A4)
-   5. Modale de synthèse des articles de Veille (Technologique & Juridique)
-   6. Validation et envoi côté navigateur du formulaire de contact
+   2. Mise à jour propre de l'onglet actif au scroll (ScrollSpy)
+   3. Onglets interactifs Épreuve E6 (Réseau / Système)
+   4. Modale de synthèse des articles de veille technologique
+   5. Validation et envoi côté navigateur du formulaire de contact
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -40,35 +39,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 980) {
+      if (window.innerWidth > 1060) {
         closeMobileMenu();
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     2. SCROLLSPY FIABLE BASÉ SUR getBoundingClientRect().top <= 120
-     Liste ordonnée exacte des 7 sections du synoptique officiel
+     2. MISE À JOUR DE L'ONGLET ACTIF AU SCROLL (SCROLLSPY)
      ------------------------------------------------------------------------ */
-  const sectionIds = [
-    "accueil",
-    "certifications",
-    "epreuves",
-    "ateliers",
-    "veille",
-    "competences",
-    "contact"
-  ];
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
 
-  const orderedSections = sectionIds
-    .map(function (id) {
-      return document.getElementById(id);
-    })
-    .filter(Boolean);
-
-  function setActiveNavLink(activeId) {
+  function setActiveNavLink(sectionId) {
     navLinks.forEach(function (link) {
-      const isMatch = link.getAttribute("data-section") === activeId;
+      const isMatch = link.getAttribute("data-section") === sectionId;
       link.classList.toggle("active", isMatch);
       if (isMatch) {
         link.setAttribute("aria-current", "page");
@@ -79,19 +63,22 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateActiveSectionOnScroll() {
-    if (orderedSections.length === 0) return;
+    if (sections.length === 0) return;
 
-    // En tout bas de page, activer la dernière section (#contact)
-    const atPageBottom =
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20;
-    if (atPageBottom) {
-      setActiveNavLink(orderedSections[orderedSections.length - 1].id);
+    // Si l'utilisateur atteint le bas de page, activer la dernière section (#contact)
+    const scrollBottom = window.innerHeight + window.scrollY;
+    const pageHeight = document.documentElement.scrollHeight;
+    if (scrollBottom >= pageHeight - 20) {
+      setActiveNavLink(sections[sections.length - 1].id);
       return;
     }
 
-    let currentId = orderedSections[0].id;
-    orderedSections.forEach(function (section) {
-      if (section.getBoundingClientRect().top <= 120) {
+    // Décalage correspondant à la barre fixe + marge confortable
+    const scrollMarker = window.scrollY + 130;
+    let currentId = sections[0].id;
+
+    sections.forEach(function (section) {
+      if (section.offsetTop <= scrollMarker) {
         currentId = section.id;
       }
     });
@@ -114,229 +101,53 @@ document.addEventListener("DOMContentLoaded", function () {
     { passive: true }
   );
 
+  // Initialisation au chargement
   updateActiveSectionOnScroll();
 
   /* ------------------------------------------------------------------------
-     3. ONGLETS INTERACTIFS (ÉPREUVE E6 & VEILLE TECH / JURIDIQUE)
+     3. ONGLETS INTERACTIFS ÉPREUVE E6 (RÉSEAU / SYSTÈME)
      ------------------------------------------------------------------------ */
-  const allTabButtons = document.querySelectorAll(".tab-btn[data-tab-group]");
+  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabPanels = document.querySelectorAll(".tab-panel");
 
-  allTabButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      const group = button.getAttribute("data-tab-group");
-      const targetKey = button.getAttribute("data-tab");
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const targetKey = btn.getAttribute("data-tab");
 
-      const groupButtons = document.querySelectorAll(
-        '.tab-btn[data-tab-group="' + group + '"]'
-      );
-      const groupPanels = document.querySelectorAll(
-        '.tab-panel[data-panel-group="' + group + '"]'
-      );
-
-      groupButtons.forEach(function (btn) {
-        const isSelected = btn === button;
-        btn.classList.toggle("active", isSelected);
-        btn.setAttribute("aria-selected", String(isSelected));
+      tabButtons.forEach(function (otherBtn) {
+        const isSelected = otherBtn === btn;
+        otherBtn.classList.toggle("active", isSelected);
+        otherBtn.setAttribute("aria-selected", String(isSelected));
       });
 
-      groupPanels.forEach(function (panel) {
-        panel.hidden = panel.id !== "panel-" + targetKey;
+      tabPanels.forEach(function (panel) {
+        const shouldShow = panel.id === "panel-" + targetKey;
+        panel.hidden = !shouldShow;
       });
     });
   });
 
   /* ------------------------------------------------------------------------
-     4. MODALE DÉTAILLÉE DES ATELIERS PROFESSIONNELS (A1–A4)
-     ------------------------------------------------------------------------ */
-  const ateliersData = {
-    a1: {
-      code: "Atelier A1 • Systèmes & Annuaire",
-      title: "Projet AD (Active Directory)",
-      context:
-        "Déploiement d'un annuaire d'entreprise centralisé sous Windows Server afin d'administrer efficacement les postes clients, les identités utilisateurs et les politiques de sécurité d'une PME.",
-      tasks: [
-        "Installation et promotion d'un contrôleur de domaine Windows Server avec le rôle AD DS.",
-        "Structuration logique de l'annuaire en Unités d'Organisation (UO) par service.",
-        "Création des comptes utilisateurs, groupes de sécurité (méthode AGDLP) et profils.",
-        "Déploiement de stratégies de groupe (GPO) : politique de mots de passe, lecteurs réseau et restrictions postes.",
-        "Configuration et validation des services DNS et DHCP associés au domaine."
-      ],
-      tech: ["Windows Server", "Active Directory (AD DS)", "GPO", "DNS", "DHCP", "PowerShell"],
-      pdf: "./docs/atelier-a1-ad.pdf",
-      downloadName: "Atelier-A1-Projet-Active-Directory-Mathieu-Kaysavuk.pdf"
-    },
-    a2: {
-      code: "Atelier A2 • Gestion de parc & Support",
-      title: "Projet GLPI",
-      context:
-        "Mise en œuvre d'un outil centralisé de gestion de parc informatique et d'assistance utilisateurs (ITSM) permettant de tracer les actifs matériels/logiciels et de structurer le support N1/N2.",
-      tasks: [
-        "Installation et paramétrage de la plateforme GLPI avec base de données dédiée.",
-        "Mise en place de l'inventaire automatisé des postes Windows/Linux et équipements réseau.",
-        "Configuration des catégories de tickets, groupes de techniciens et cycle de vie des incidents N1/N2.",
-        "Définition des niveaux de service (SLA) et règles d'escalade automatique.",
-        "Rédaction et publication de procédures dans la base de connaissances interne."
-      ],
-      tech: ["GLPI", "Inventaire automatisé", "Ticketing N1/N2", "SLA", "MySQL", "Procédures IT"],
-      pdf: "./docs/atelier-a2-glpi.pdf",
-      downloadName: "Atelier-A2-Projet-GLPI-Mathieu-Kaysavuk.pdf"
-    },
-    a3: {
-      code: "Atelier A3 • Cybersécurité PME",
-      title: "Projet Cyber",
-      context:
-        "Évaluation des risques cyber et mise en place d'un plan de sécurisation réaliste adapté à une infrastructure informatique de PME (serveurs Windows, réseau local et sauvegardes).",
-      tasks: [
-        "Identification des biens essentiels, menaces et scénarios de risque selon l'approche EBIOS RM.",
-        "Durcissement des accès Windows Server / Active Directory et application du principe du moindre privilège.",
-        "Définition de règles de filtrage pare-feu et isolement des flux d'administration.",
-        "Mise en œuvre et vérification d'une stratégie de sauvegarde 3-2-1 résistante aux ransomwares.",
-        "Rédaction d'une charte de bonnes pratiques et fiches réflexes en cas d'incident."
-      ],
-      tech: ["EBIOS RM", "Durcissement Windows", "Pare-feu / Filtrage", "Moindre privilège", "Sauvegarde 3-2-1", "ANSSI"],
-      pdf: "./docs/atelier-a3-cyber.pdf",
-      downloadName: "Atelier-A3-Projet-Cyber-Mathieu-Kaysavuk.pdf"
-    },
-    a4: {
-      code: "Atelier A4 • Réseaux d'entreprise",
-      title: "Projet Cisco",
-      context:
-        "Conception, adressage et déploiement d'une architecture réseau d'entreprise segmentée sur équipements Cisco afin de séparer les services et garantir un routage fiable.",
-      tasks: [
-        "Élaboration du plan d'adressage IPv4 optimisé avec découpage en sous-réseaux (VLSM).",
-        "Création et affectation des VLANs sur commutateurs Cisco, configuration des liaisons Trunk 802.1Q.",
-        "Mise en place du routage Inter-VLAN et configuration de protocoles de routage (Statique, RIPv2 et OSPF).",
-        "Configuration des services DHCP et traduction d'adresses NAT/PAT vers l'extérieur.",
-        "Batterie complète de tests de connectivité (ping, traceroute, vérification des tables de routage et baux DHCP)."
-      ],
-      tech: ["Cisco IOS (CLI)", "IPv4 / VLSM", "VLAN", "Trunk 802.1Q", "Statique / RIPv2 / OSPF", "NAT / PAT"],
-      pdf: "./docs/doc-vlan-routage.pdf",
-      downloadName: "Atelier-A4-Projet-Cisco-VLAN-Routage-Mathieu-Kaysavuk.pdf"
-    }
-  };
-
-  const atelierModal = document.getElementById("atelier-modal");
-  const atelierCode = document.getElementById("atelier-modal-code");
-  const atelierTitle = document.getElementById("atelier-modal-title");
-  const atelierContext = document.getElementById("atelier-modal-context");
-  const atelierTasks = document.getElementById("atelier-modal-tasks");
-  const atelierTech = document.getElementById("atelier-modal-tech");
-  const atelierOpenLink = document.getElementById("atelier-modal-open");
-  const atelierDownloadLink = document.getElementById("atelier-modal-download");
-  const closeAtelierTop = document.getElementById("close-atelier-modal");
-  const closeAtelierBottom = document.getElementById("close-atelier-modal-btn");
-  const atelierCards = document.querySelectorAll(".atelier-card[data-atelier]");
-
-  let lastFocusElement = null;
-
-  function openAtelierModal(key, triggerEl) {
-    const item = ateliersData[key];
-    if (!item || !atelierModal) return;
-
-    lastFocusElement = triggerEl;
-    if (atelierCode) atelierCode.textContent = item.code;
-    if (atelierTitle) atelierTitle.textContent = item.title;
-    if (atelierContext) atelierContext.textContent = item.context;
-
-    if (atelierTasks) {
-      atelierTasks.innerHTML = "";
-      item.tasks.forEach(function (taskText) {
-        const li = document.createElement("li");
-        li.textContent = taskText;
-        atelierTasks.appendChild(li);
-      });
-    }
-
-    if (atelierTech) {
-      atelierTech.innerHTML = "";
-      item.tech.forEach(function (techLabel) {
-        const span = document.createElement("span");
-        span.className = "tech-badge";
-        span.textContent = techLabel;
-        atelierTech.appendChild(span);
-      });
-    }
-
-    if (atelierOpenLink) atelierOpenLink.href = item.pdf;
-    if (atelierDownloadLink) {
-      atelierDownloadLink.href = item.pdf;
-      atelierDownloadLink.setAttribute("download", item.downloadName);
-    }
-
-    atelierModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    if (closeAtelierTop) closeAtelierTop.focus();
-  }
-
-  function closeAtelierModal() {
-    if (!atelierModal || atelierModal.hidden) return;
-    atelierModal.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocusElement) {
-      lastFocusElement.focus();
-      lastFocusElement = null;
-    }
-  }
-
-  atelierCards.forEach(function (card) {
-    card.addEventListener("click", function () {
-      openAtelierModal(card.getAttribute("data-atelier"), card);
-    });
-    card.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openAtelierModal(card.getAttribute("data-atelier"), card);
-      }
-    });
-  });
-
-  if (closeAtelierTop) closeAtelierTop.addEventListener("click", closeAtelierModal);
-  if (closeAtelierBottom) closeAtelierBottom.addEventListener("click", closeAtelierModal);
-  if (atelierModal) {
-    atelierModal.addEventListener("click", function (event) {
-      if (event.target === atelierModal) closeAtelierModal();
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. MODALE DE SYNTHÈSE — VEILLE TECHNOLOGIQUE & JURIDIQUE
+     4. MODALE DE SYNTHÈSE — VEILLE TECHNOLOGIQUE
      ------------------------------------------------------------------------ */
   const veilleArticles = {
-    "certfr-win": {
-      meta: "Veille Technologique • CERT-FR • Octobre 2026",
-      title: "Failles critiques Windows Server : patch management et durcissement Active Directory",
+    "ad-pme": {
+      meta: "CERT-FR / ANSSI • Octobre 2026",
+      title: "Durcissement Active Directory en PME : réduire la surface d'attaque Windows Server",
       summary:
-        "Les avis publiés par le CERT-FR en 2026 confirment que les contrôleurs de domaine Windows Server et services exposés (SMB, Kerberos, RDP) restent la cible principale des attaquants en PME. La priorité repose sur une politique de mise à jour mensuelle rigoureuse (patch management), la désactivation des protocoles obsolètes et la séparation stricte entre comptes utilisateurs et comptes d'administration. Le suivi des journaux d'événements et la réduction des privilèges AD permettent de contenir rapidement toute tentative d'élévation de privilèges."
+        "En 2026, Active Directory reste la cible prioritaire lors des compromissions de réseaux d'entreprise en raison de droits trop permissifs et de comptes de service peu surveillés. Les recommandations du CERT-FR insistent sur la séparation stricte des comptes d'administration (modèle en tiers), l'activation de l'authentification multifacteur (MFA) sur les accès distants et l'application rapide des correctifs Windows Server. La mise en œuvre du principe du moindre privilège sur les partages SMB/NTFS et la journalisation des événements critiques permettent de détecter plus tôt toute élévation de privilèges. Pour une PME, ces mesures simples réduisent fortement le risque de compromission totale du domaine."
     },
-    "itconnect-321": {
-      meta: "Veille Technologique • IT-Connect • Septembre 2026",
-      title: "Sauvegarde 3-2-1 immuable : protéger ses données contre les ransomwares modernes",
+    "backup-321": {
+      meta: "Sécurité & Sauvegarde • Septembre 2026",
+      title: "De la règle 3-2-1 au modèle 3-2-1-1-0 face aux ransomwares modernes",
       summary:
-        "Face aux ransomwares capables de chiffrer les partages réseau et les dépôts de sauvegarde en ligne, IT-Connect souligne la nécessité de faire évoluer la règle 3-2-1 (3 copies, 2 supports distincts, 1 copie hors site) vers des sauvegardes immuables ou déconnectées (air-gap). En empêchant toute modification ou suppression pendant la durée de rétention, même avec un compte administrateur compromis, l'entreprise sécurise son plan de reprise d'activité. Des tests réguliers de restauration complète garantissent enfin l'intégrité réelle des archives."
+        "Face aux ransomwares qui ciblent désormais en priorité les consoles et dépôts de sauvegarde accessibles sur le réseau, la règle classique 3-2-1 (3 copies, 2 supports différents, 1 copie hors site) ne suffit plus à elle seule. Le standard 3-2-1-1-0 ajoute deux garanties essentielles : au moins 1 copie hors ligne ou immuable (impossible à chiffrer ou supprimer même avec un compte administrateur compromis) et 0 erreur vérifiée grâce à des tests de restauration planifiés. En environnement PME, coupler un serveur de fichiers Windows Server avec un NAS dédié et une sauvegarde externalisée immuable assure une reprise d'activité rapide sans céder à l'extorsion."
     },
-    "anssi-hygiene": {
-      meta: "Veille Technologique • ANSSI • Juillet 2026",
-      title: "Guide d'hygiène informatique PME : mesures prioritaires sur le réseau et les postes",
+    "cisco-vlan": {
+      meta: "Réseaux & Cisco • Juillet 2026",
+      title: "Failles critiques sur équipements réseau et importance de la segmentation VLAN",
       summary:
-        "Le guide d'hygiène informatique de l'ANSSI propose aux PME un socle pragmatique et progressif pour réduire drastiquement les risques d'intrusion. Parmi les actions les plus efficaces figurent l'inventaire à jour du parc matériel/logiciel, la segmentation réseau par VLAN afin d'isoler l'administration des postes bureautiques, l'activation de l'authentification multifacteur (MFA) sur les accès distants et l'application du moindre privilège sur les postes Windows. Ces fondamentaux constituent la première ligne de défense d'une infrastructure résiliente."
-    },
-    "cnil-72h": {
-      meta: "Veille Juridique • CNIL • 2026",
-      title: "Notification de violation de données sous 72h à la CNIL",
-      summary:
-        "En vertu de l'article 33 du RGPD, toute organisation victime d'une violation de données personnelles (cyberattaque, ransomware, fuite ou perte de support) doit notifier la CNIL dans un délai maximal de 72 heures après en avoir pris connaissance, dès lors qu'il existe un risque pour les droits et libertés des personnes. La déclaration précise la nature de l'incident, le volume de données concernées, les conséquences probables et les mesures correctives engagées. En cas de risque élevé, les personnes concernées doivent également être informées directement."
-    },
-    "rgpd-art32": {
-      meta: "Veille Juridique • CNIL / Légifrance • 2026",
-      title: "Sécurisation des données personnelles : obligations de l'article 32 du RGPD",
-      summary:
-        "L'article 32 du RGPD impose aux responsables de traitement et sous-traitants de mettre en œuvre des mesures techniques et organisationnelles appropriées afin de garantir un niveau de sécurité adapté au risque. Concrètement pour un administrateur SISR, cela se traduit par le chiffrement des données sensibles, la gestion stricte des droits d'accès (NTFS/AD), la confidentialité et l'intégrité des systèmes, ainsi que la capacité à rétablir la disponibilité des données dans des délais appropriés grâce à une politique de sauvegarde testée."
-    },
-    "cnil-sanctions": {
-      meta: "Veille Juridique • CNIL • 2026",
-      title: "Sanctions CNIL 2026 contre les PME pour défaut de sécurité et mots de passe faibles",
-      summary:
-        "Les décisions de sanction publiées par la CNIL rappellent que les PME ne sont pas épargnées par les contrôles suite à une plainte ou une violation de données. Les manquements les plus fréquemment sanctionnés concernent l'absence de politique robuste de mots de passe, le partage de comptes génériques sans traçabilité, l'absence de mises à jour critiques ou des droits d'accès trop permissifs. Mettre en place des GPO strictes, une journalisation des accès et des sauvegardes régulières protège l'entreprise à la fois techniquement et juridiquement."
+        "Les bulletins de sécurité publiés en 2026 rappellent que les interfaces web d'administration et services exposés sur les switchs, routeurs et pare-feu constituent des points d'entrée très recherchés par les attaquants. Au-delà de la mise à jour régulière des firmwares Cisco IOS et de la désactivation des protocoles non chiffrés (Telnet, HTTP), l'architecture réseau joue un rôle déterminant. La création d'un VLAN d'administration dédié, distinct des VLAN utilisateurs et serveurs, combinée à des règles de filtrage (ACL / pare-feu) sur le routage Inter-VLAN, limite efficacement la propagation latérale en cas de poste compromis."
     }
   };
 
@@ -346,13 +157,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const veilleModalContent = document.getElementById("veille-modal-content");
   const closeVeilleTop = document.getElementById("close-veille-modal");
   const closeVeilleBottom = document.getElementById("close-veille-modal-btn");
-  const articleButtons = document.querySelectorAll(".article-btn[data-article]");
+  const articleButtons = document.querySelectorAll(".article-btn");
 
-  function openVeilleModal(articleKey, triggerEl) {
+  let lastTriggerButton = null;
+
+  function openVeilleModal(articleKey, triggerBtn) {
     const data = veilleArticles[articleKey];
     if (!data || !veilleModal) return;
 
-    lastFocusElement = triggerEl;
+    lastTriggerButton = triggerBtn;
     if (veilleModalMeta) veilleModalMeta.textContent = data.meta;
     if (veilleModalTitle) veilleModalTitle.textContent = data.title;
     if (veilleModalContent) veilleModalContent.textContent = data.summary;
@@ -366,9 +179,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!veilleModal || veilleModal.hidden) return;
     veilleModal.hidden = true;
     document.body.style.overflow = "";
-    if (lastFocusElement) {
-      lastFocusElement.focus();
-      lastFocusElement = null;
+    if (lastTriggerButton) {
+      lastTriggerButton.focus();
+      lastTriggerButton = null;
     }
   }
 
@@ -380,22 +193,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (closeVeilleTop) closeVeilleTop.addEventListener("click", closeVeilleModal);
   if (closeVeilleBottom) closeVeilleBottom.addEventListener("click", closeVeilleModal);
+
   if (veilleModal) {
     veilleModal.addEventListener("click", function (event) {
-      if (event.target === veilleModal) closeVeilleModal();
+      if (event.target === veilleModal) {
+        closeVeilleModal();
+      }
     });
   }
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
-      closeAtelierModal();
       closeVeilleModal();
       closeMobileMenu();
     }
   });
 
   /* ------------------------------------------------------------------------
-     6. FORMULAIRE DE CONTACT (VALIDATION CÔTÉ NAVIGATEUR)
+     5. FORMULAIRE DE CONTACT (VALIDATION CÔTÉ NAVIGATEUR)
      ------------------------------------------------------------------------ */
   const contactForm = document.getElementById("contact-form");
   const contactError = document.getElementById("contact-error");
