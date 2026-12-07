@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1060) {
+      if (window.innerWidth > 1140) {
         closeMobileMenu();
       }
     });
@@ -73,12 +73,10 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Décalage correspondant à la barre fixe + marge confortable
-    const scrollMarker = window.scrollY + 130;
     let currentId = sections[0].id;
 
     sections.forEach(function (section) {
-      if (section.offsetTop <= scrollMarker) {
+      if (section.getBoundingClientRect().top <= 130) {
         currentId = section.id;
       }
     });
@@ -105,27 +103,180 @@ document.addEventListener("DOMContentLoaded", function () {
   updateActiveSectionOnScroll();
 
   /* ------------------------------------------------------------------------
-     3. ONGLETS INTERACTIFS ÉPREUVE E6 (RÉSEAU / SYSTÈME)
+     3. ONGLETS INTERACTIFS (ÉPREUVE E6 & VEILLE TECH / JURIDIQUE)
      ------------------------------------------------------------------------ */
-  const tabButtons = document.querySelectorAll(".tab-btn");
-  const tabPanels = document.querySelectorAll(".tab-panel");
+  const tabButtons = document.querySelectorAll(".tab-btn[data-tab-group]");
 
   tabButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
+      const group = btn.getAttribute("data-tab-group");
       const targetKey = btn.getAttribute("data-tab");
 
-      tabButtons.forEach(function (otherBtn) {
+      const groupButtons = document.querySelectorAll(
+        '.tab-btn[data-tab-group="' + group + '"]'
+      );
+      const groupPanels = document.querySelectorAll(
+        '.tab-panel[data-panel-group="' + group + '"]'
+      );
+
+      groupButtons.forEach(function (otherBtn) {
         const isSelected = otherBtn === btn;
         otherBtn.classList.toggle("active", isSelected);
         otherBtn.setAttribute("aria-selected", String(isSelected));
       });
 
-      tabPanels.forEach(function (panel) {
+      groupPanels.forEach(function (panel) {
         const shouldShow = panel.id === "panel-" + targetKey;
         panel.hidden = !shouldShow;
       });
     });
   });
+
+  /* ------------------------------------------------------------------------
+     3B. MODALE ATELIERS PRO (A1–A4)
+     ------------------------------------------------------------------------ */
+  const ateliersData = {
+    a1: {
+      code: "Atelier A1 • Systèmes & Annuaire",
+      title: "Projet Active Directory",
+      context:
+        "Déploiement d'un contrôleur de domaine Windows Server (AD DS) pour centraliser la gestion des utilisateurs, postes clients et stratégies de sécurité d'une PME.",
+      tasks: [
+        "Installation de Windows Server et promotion du rôle Active Directory (AD DS).",
+        "Structuration de l'annuaire en Unités d'Organisation (UO) par service.",
+        "Création des comptes utilisateurs, groupes de sécurité et déploiement de GPO.",
+        "Configuration et validation des services DNS et DHCP associés au domaine."
+      ],
+      tech: ["Windows Server", "AD DS", "UO & Groupes", "GPO", "DNS / DHCP"],
+      docHref: "./docs/doc-serveur-fichiers.pdf"
+    },
+    a2: {
+      code: "Atelier A2 • Gestion de parc & Support",
+      title: "Projet GLPI",
+      context:
+        "Mise en place d'une plateforme de gestion de parc informatique et de ticketing (GLPI) pour recenser les équipements et organiser le support N1/N2.",
+      tasks: [
+        "Déploiement de GLPI et configuration de l'inventaire matériel et logiciel du parc.",
+        "Paramétrage des catégories d'incidents, groupes de techniciens et suivi du cycle de vie des tickets N1/N2.",
+        "Suivi des délais de résolution et rédaction de procédures dans la base de connaissances interne."
+      ],
+      tech: ["GLPI", "Inventaire du parc", "Ticketing N1/N2", "Base de connaissances", "Support IT"],
+      docHref: ""
+    },
+    a3: {
+      code: "Atelier A3 • Cybersécurité PME",
+      title: "Projet Cyber",
+      context:
+        "Analyse des risques cyber pesant sur une PME et mise en place d'un socle pragmatique de sécurisation des accès et des sauvegardes.",
+      tasks: [
+        "Identification des menaces et scénarios de risque sur le SI d'une PME.",
+        "Application du principe du moindre privilège sur Active Directory et les partages NTFS.",
+        "Durcissement des accès Windows/réseau, filtrage pare-feu et politique de sauvegarde 3-2-1."
+      ],
+      tech: ["Analyse des risques PME", "Moindre privilège", "Durcissement", "Pare-feu", "Sauvegarde 3-2-1"],
+      docHref: "./docs/doc-serveur-fichiers.pdf"
+    },
+    a4: {
+      code: "Atelier A4 • Réseaux d'entreprise",
+      title: "Projet Cisco",
+      context:
+        "Conception et configuration d'une infrastructure réseau segmentée sur équipements Cisco (Switch 2960 & Routeur ISR) afin d'isoler les flux et fournir l'accès Internet.",
+      tasks: [
+        "Plan d'adressage IPv4 et segmentation en VLAN 10 (Admin) et VLAN 20 (Utilisateurs).",
+        "Configuration des ports d'accès et du lien Trunk 802.1Q entre switch et routeur.",
+        "Mise en place du routage Inter-VLAN (router-on-a-stick), du service DHCP et de la translation NAT/PAT.",
+        "Tests de connectivité et vérification CLI (show vlan brief, show interfaces trunk, show ip route, ping)."
+      ],
+      tech: ["Cisco IOS (CLI)", "VLAN", "Trunk 802.1Q", "Routage Inter-VLAN", "DHCP", "NAT / PAT"],
+      docHref: "./docs/doc-vlan-routage.pdf"
+    }
+  };
+
+  const atelierModal = document.getElementById("atelier-modal");
+  const atelierModalCode = document.getElementById("atelier-modal-code");
+  const atelierModalTitle = document.getElementById("atelier-modal-title");
+  const atelierModalContext = document.getElementById("atelier-modal-context");
+  const atelierModalTasks = document.getElementById("atelier-modal-tasks");
+  const atelierModalTech = document.getElementById("atelier-modal-tech");
+  const atelierModalDocActions = document.getElementById("atelier-modal-doc-actions");
+  const atelierModalOpen = document.getElementById("atelier-modal-open");
+  const closeAtelierTop = document.getElementById("close-atelier-modal");
+  const closeAtelierBottom = document.getElementById("close-atelier-modal-btn");
+  const atelierCards = document.querySelectorAll(".atelier-card[data-atelier]");
+
+  let lastAtelierTrigger = null;
+
+  function openAtelierModal(key, triggerEl) {
+    const data = ateliersData[key];
+    if (!data || !atelierModal) return;
+
+    lastAtelierTrigger = triggerEl;
+    if (atelierModalCode) atelierModalCode.textContent = data.code;
+    if (atelierModalTitle) atelierModalTitle.textContent = data.title;
+    if (atelierModalContext) atelierModalContext.textContent = data.context;
+
+    if (atelierModalTasks) {
+      atelierModalTasks.innerHTML = "";
+      data.tasks.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        atelierModalTasks.appendChild(li);
+      });
+    }
+
+    if (atelierModalTech) {
+      atelierModalTech.innerHTML = "";
+      data.tech.forEach(function (label) {
+        const span = document.createElement("span");
+        span.className = "tech-badge";
+        span.textContent = label;
+        atelierModalTech.appendChild(span);
+      });
+    }
+
+    if (atelierModalDocActions && atelierModalOpen) {
+      if (data.docHref) {
+        atelierModalOpen.href = data.docHref;
+        atelierModalDocActions.hidden = false;
+      } else {
+        atelierModalDocActions.hidden = true;
+      }
+    }
+
+    atelierModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (closeAtelierTop) closeAtelierTop.focus();
+  }
+
+  function closeAtelierModal() {
+    if (!atelierModal || atelierModal.hidden) return;
+    atelierModal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastAtelierTrigger) {
+      lastAtelierTrigger.focus();
+      lastAtelierTrigger = null;
+    }
+  }
+
+  atelierCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openAtelierModal(card.getAttribute("data-atelier"), card);
+    });
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openAtelierModal(card.getAttribute("data-atelier"), card);
+      }
+    });
+  });
+
+  if (closeAtelierTop) closeAtelierTop.addEventListener("click", closeAtelierModal);
+  if (closeAtelierBottom) closeAtelierBottom.addEventListener("click", closeAtelierModal);
+  if (atelierModal) {
+    atelierModal.addEventListener("click", function (event) {
+      if (event.target === atelierModal) closeAtelierModal();
+    });
+  }
 
   /* ------------------------------------------------------------------------
      4. MODALE DE SYNTHÈSE — VEILLE TECHNOLOGIQUE
@@ -148,6 +299,24 @@ document.addEventListener("DOMContentLoaded", function () {
       title: "Failles critiques sur équipements réseau et importance de la segmentation VLAN",
       summary:
         "Les bulletins de sécurité publiés en 2026 rappellent que les interfaces web d'administration et services exposés sur les switchs, routeurs et pare-feu constituent des points d'entrée très recherchés par les attaquants. Au-delà de la mise à jour régulière des firmwares Cisco IOS et de la désactivation des protocoles non chiffrés (Telnet, HTTP), l'architecture réseau joue un rôle déterminant. La création d'un VLAN d'administration dédié, distinct des VLAN utilisateurs et serveurs, combinée à des règles de filtrage (ACL / pare-feu) sur le routage Inter-VLAN, limite efficacement la propagation latérale en cas de poste compromis."
+    },
+    "cnil-72h": {
+      meta: "Veille Juridique • CNIL • Article 33 RGPD",
+      title: "Notification de violation de données sous 72h à la CNIL",
+      summary:
+        "Selon l'article 33 du RGPD, toute entreprise victime d'une violation de données à caractère personnel (cyberattaque, ransomware, fuite ou perte de matériel) doit notifier la CNIL dans un délai maximal de 72 heures après en avoir pris connaissance, dès qu'il existe un risque pour les droits et libertés des personnes. La notification détaille la nature de la violation, les catégories de données impactées et les mesures correctives engagées. En cas de risque élevé, les personnes concernées doivent également être informées directement."
+    },
+    "rgpd-art32": {
+      meta: "Veille Juridique • CNIL / Légifrance • Article 32 RGPD",
+      title: "Article 32 du RGPD : obligations de sécurité des données personnelles",
+      summary:
+        "L'article 32 du RGPD impose aux responsables de traitement et sous-traitants de mettre en œuvre des mesures techniques et organisationnelles adaptées aux risques afin de garantir la confidentialité, l'intégrité, la disponibilité et la résilience des systèmes d'information. Pour un administrateur SISR, cela implique notamment le chiffrement des données sensibles, la gestion stricte des droits d'accès (Active Directory, NTFS/SMB) selon le principe du moindre privilège et des sauvegardes régulièrement testées pour rétablir rapidement l'accès aux données."
+    },
+    "cnil-sanctions": {
+      meta: "Veille Juridique • CNIL • Sanctions PME",
+      title: "Sanctions CNIL contre les PME : défaut de sécurité et mots de passe faibles",
+      summary:
+        "Les décisions rendues par la CNIL montrent que les PME font l'objet de mises en demeure et de sanctions financières lorsqu'une violation de données révèle des négligences élémentaires de sécurité. Les manquements les plus courants concernent des mots de passe trop faibles ou partagés, l'absence de correctifs sur des serveurs exposés, l'absence de chiffrement ou des droits trop permissifs sur les partages. L'application de GPO rigoureuses, la journalisation et une sauvegarde 3-2-1 protègent l'entreprise tant sur le plan technique que réglementaire."
     }
   };
 
@@ -204,6 +373,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
+      closeAtelierModal();
       closeVeilleModal();
       closeMobileMenu();
     }

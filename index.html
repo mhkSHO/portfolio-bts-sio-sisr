@@ -44,13 +44,14 @@
         <span class="burger-line"></span>
       </button>
 
-      <!-- 8 liens de navigation -->
+      <!-- 9 liens de navigation -->
       <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
         <ul class="nav-list">
           <li><a href="#accueil" class="nav-link active" data-section="accueil">Accueil</a></li>
           <li><a href="#presentation" class="nav-link" data-section="presentation">Présentation</a></li>
           <li><a href="#stage" class="nav-link" data-section="stage">Stage</a></li>
           <li><a href="#epreuves" class="nav-link" data-section="epreuves">Épreuves</a></li>
+          <li><a href="#ateliers" class="nav-link" data-section="ateliers">Ateliers Pro</a></li>
           <li><a href="#competences" class="nav-link" data-section="competences">Compétences</a></li>
           <li><a href="#documentation" class="nav-link" data-section="documentation">Documentation</a></li>
           <li><a href="#veille" class="nav-link" data-section="veille">Veille</a></li>
@@ -124,13 +125,11 @@
           <div class="card about-card">
             <h3 class="card-heading">À propos de moi</h3>
             <p class="card-text">
-              Étudiant en 2e année de BTS SIO spécialité SISR à INGETIS Paris, orienté administration
-              systèmes, réseaux TCP/IP, virtualisation et support informatique.
-            </p>
-            <p class="card-text">
-              Rigoureux et curieux, je consolide mes compétences techniques à travers mes projets
-              d'infrastructure, mes périodes de stage en entreprise et ma veille sur la sécurisation
-              des environnements PME.
+              Étudiant en 2e année de BTS SIO option SISR à INGETIS Paris (formation initiale : cours
+              lundi, mardi et un mercredi sur deux), je me forme à l'administration des systèmes, aux
+              réseaux TCP/IP, à la virtualisation et au support informatique. En parallèle de mes
+              études et de mes stages en entreprise, j'occupe un emploi étudiant chez Carrefour qui
+              m'a permis de développer rigueur, autonomie et sens du service.
             </p>
 
             <div class="certifications-box">
@@ -172,6 +171,49 @@
               </li>
             </ol>
           </div>
+        </div>
+
+        <!-- Cartes synoptique : BTS SIO (SISR vs SLAM) & Mon école INGETIS Paris -->
+        <div class="grid-2 synoptique-cards">
+          <article class="card synoptique-card">
+            <span class="exam-label">Formation Bac+2</span>
+            <h3 class="card-heading">Présentation du BTS SIO (SISR vs SLAM)</h3>
+            <p class="card-text">
+              Le BTS Services Informatiques aux Organisations forme des techniciens supérieurs
+              autour de deux spécialités complémentaires :
+            </p>
+            <div class="options-stack">
+              <div class="option-box option-sisr">
+                <div class="option-head">
+                  <span class="option-code">Option SISR</span>
+                  <span class="option-mine">Ma filière</span>
+                </div>
+                <p class="option-name">Solutions d'Infrastructure, Systèmes et Réseaux</p>
+                <p class="option-desc">Administration serveurs, réseaux TCP/IP, virtualisation, cybersécurité et support IT.</p>
+              </div>
+              <div class="option-box">
+                <div class="option-head">
+                  <span class="option-code option-code-muted">Option SLAM</span>
+                </div>
+                <p class="option-name">Solutions Logicielles et Applications Métiers</p>
+                <p class="option-desc">Développement applicatif, conception logicielle et gestion de bases de données.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card synoptique-card">
+            <span class="exam-label">Établissement</span>
+            <h3 class="card-heading">Mon école : INGETIS Paris</h3>
+            <p class="card-text">
+              École d'ingénierie informatique préparant au <strong>BTS SIO option SISR (Session 2027)</strong>
+              en formation initiale (cours lundi, mardi et un mercredi sur deux).
+            </p>
+            <ul class="school-highlights">
+              <li>Travaux pratiques sur équipements Cisco, Windows Server, Active Directory et virtualisation VMware.</li>
+              <li>Ateliers professionnels en mode projet (AD, GLPI, Cybersécurité PME, VLAN &amp; routage).</li>
+              <li>Accompagnement vers les épreuves nationales E5, E6 et les certifications (Cisco, CNIL, ANSSI).</li>
+            </ul>
+          </article>
         </div>
 
         <!-- Certifications vérifiées issues des TP BTS SIO -->
@@ -440,6 +482,7 @@
                 id="tab-reseau"
                 aria-selected="true"
                 aria-controls="panel-reseau"
+                data-tab-group="e6"
                 data-tab="reseau"
               >
                 Réseau
@@ -451,6 +494,7 @@
                 id="tab-systeme"
                 aria-selected="false"
                 aria-controls="panel-systeme"
+                data-tab-group="e6"
                 data-tab="systeme"
               >
                 Système
@@ -464,6 +508,7 @@
             id="panel-reseau"
             role="tabpanel"
             aria-labelledby="tab-reseau"
+            data-panel-group="e6"
           >
             <h4 class="realisation-title">
               Réalisation N°1 — Infrastructure Réseau (VLAN, Trunk 802.1Q, Routage Inter-VLAN, DHCP &amp; NAT/PAT)
@@ -516,6 +561,7 @@
             id="panel-systeme"
             role="tabpanel"
             aria-labelledby="tab-systeme"
+            data-panel-group="e6"
             hidden
           >
             <h4 class="realisation-title">
@@ -567,9 +613,102 @@
     </section>
 
     <!-- =========================================================
-         5. COMPÉTENCES & CV
+         5. ATELIERS PROFESSIONNELS
          ========================================================= -->
-    <section id="competences" class="section section-alt scroll-mt-20">
+    <section id="ateliers" class="section section-alt scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Travaux pratiques SISR</span>
+          <h2 class="section-title">Ateliers Pro</h2>
+          <p class="section-subtitle">
+            Cliquez sur un atelier pour ouvrir le détail complet (contexte, travaux réalisés et technologies).
+          </p>
+        </div>
+
+        <div class="grid-2 ateliers-grid">
+          <article class="card atelier-card" data-atelier="a1" tabindex="0" role="button" aria-label="Voir le détail de l'Atelier A1 : Projet Active Directory">
+            <div class="atelier-top">
+              <span class="mission-num">A1</span>
+              <span class="atelier-domain">Systèmes &amp; Annuaire</span>
+            </div>
+            <h3 class="card-heading">Projet Active Directory</h3>
+            <p class="card-text">
+              Déploiement d'un contrôleur de domaine Windows Server (AD DS), structuration en Unités
+              d'Organisation (UO), gestion des GPO et services DNS/DHCP associés.
+            </p>
+            <div class="badge-group">
+              <span class="tech-badge">AD DS</span>
+              <span class="tech-badge">UO &amp; Groupes</span>
+              <span class="tech-badge">GPO</span>
+              <span class="tech-badge">DNS / DHCP</span>
+            </div>
+            <span class="atelier-cta">Voir le détail &rarr;</span>
+          </article>
+
+          <article class="card atelier-card" data-atelier="a2" tabindex="0" role="button" aria-label="Voir le détail de l'Atelier A2 : Projet GLPI">
+            <div class="atelier-top">
+              <span class="mission-num">A2</span>
+              <span class="atelier-domain">Gestion de parc &amp; Support</span>
+            </div>
+            <h3 class="card-heading">Projet GLPI</h3>
+            <p class="card-text">
+              Mise en place d'une solution de gestion de parc et de ticketing : inventaire automatisé,
+              traitement des incidents N1/N2 et création d'une base de connaissances.
+            </p>
+            <div class="badge-group">
+              <span class="tech-badge">GLPI</span>
+              <span class="tech-badge">Inventaire du parc</span>
+              <span class="tech-badge">Ticketing N1/N2</span>
+              <span class="tech-badge">Base de connaissances</span>
+            </div>
+            <span class="atelier-cta">Voir le détail &rarr;</span>
+          </article>
+
+          <article class="card atelier-card" data-atelier="a3" tabindex="0" role="button" aria-label="Voir le détail de l'Atelier A3 : Projet Cyber">
+            <div class="atelier-top">
+              <span class="mission-num">A3</span>
+              <span class="atelier-domain">Cybersécurité PME</span>
+            </div>
+            <h3 class="card-heading">Projet Cyber</h3>
+            <p class="card-text">
+              Analyse des risques PME, sécurisation des accès Windows et réseau, application du
+              principe du moindre privilège et stratégie de sauvegarde 3-2-1.
+            </p>
+            <div class="badge-group">
+              <span class="tech-badge">Analyse des risques PME</span>
+              <span class="tech-badge">Moindre privilège</span>
+              <span class="tech-badge">Durcissement</span>
+              <span class="tech-badge">Sauvegarde 3-2-1</span>
+            </div>
+            <span class="atelier-cta">Voir le détail &rarr;</span>
+          </article>
+
+          <article class="card atelier-card" data-atelier="a4" tabindex="0" role="button" aria-label="Voir le détail de l'Atelier A4 : Projet Cisco">
+            <div class="atelier-top">
+              <span class="mission-num">A4</span>
+              <span class="atelier-domain">Réseaux d'entreprise</span>
+            </div>
+            <h3 class="card-heading">Projet Cisco</h3>
+            <p class="card-text">
+              Configuration d'une infrastructure Cisco segmentée : VLAN, liaisons Trunk 802.1Q,
+              routage Inter-VLAN (router-on-a-stick), DHCP et accès Internet NAT/PAT.
+            </p>
+            <div class="badge-group">
+              <span class="tech-badge">VLAN</span>
+              <span class="tech-badge">Trunk 802.1Q</span>
+              <span class="tech-badge">Routage Inter-VLAN</span>
+              <span class="tech-badge">NAT / PAT</span>
+            </div>
+            <span class="atelier-cta">Voir le détail &rarr;</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. COMPÉTENCES & CV
+         ========================================================= -->
+    <section id="competences" class="section scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Savoir-faire</span>
@@ -689,9 +828,9 @@
     </section>
 
     <!-- =========================================================
-         6. DOCUMENTATION TECHNIQUE
+         7. DOCUMENTATION TECHNIQUE
          ========================================================= -->
-    <section id="documentation" class="section scroll-mt-20">
+    <section id="documentation" class="section section-alt scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Procédures &amp; Guides</span>
@@ -757,23 +896,52 @@
     </section>
 
     <!-- =========================================================
-         7. VEILLE TECHNOLOGIQUE
+         8. VEILLE TECHNOLOGIQUE & JURIDIQUE
          ========================================================= -->
-    <section id="veille" class="section section-alt scroll-mt-20">
+    <section id="veille" class="section scroll-mt-20">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Cybersécurité &amp; Résilience</span>
-          <h2 class="section-title">Veille Technologique</h2>
-          <p class="section-subtitle">
-            Sujet : <strong>La sécurisation des infrastructures PME et la stratégie de sauvegarde 3-2-1</strong>
-          </p>
+        <div class="veille-top-bar">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-tag">Cybersécurité, Résilience &amp; Conformité</span>
+            <h2 class="section-title">Veille Technologique &amp; Juridique</h2>
+            <p class="section-subtitle">
+              Sujets : <strong>Sécurisation des infrastructures PME (sauvegarde 3-2-1)</strong> &amp; <strong>RGPD / CNIL</strong>
+            </p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Choisir le volet de veille">
+            <button
+              type="button"
+              class="tab-btn active"
+              role="tab"
+              id="tab-veille-tech"
+              aria-selected="true"
+              aria-controls="panel-veille-tech"
+              data-tab-group="veille"
+              data-tab="veille-tech"
+            >
+              Veille Technologique
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              id="tab-veille-juridique"
+              aria-selected="false"
+              aria-controls="panel-veille-juridique"
+              data-tab-group="veille"
+              data-tab="veille-juridique"
+            >
+              Veille Juridique — RGPD &amp; CNIL
+            </button>
+          </div>
         </div>
 
         <!-- Méthodologie (3 cartes) -->
         <div class="grid-3 method-grid">
           <article class="card method-card">
             <span class="tile-label">Outils</span>
-            <p class="tile-value">Feedly, CERT-FR, Google Alerts</p>
+            <p class="tile-value">Feedly, CERT-FR, Portail CNIL, Google Alerts</p>
           </article>
           <article class="card method-card">
             <span class="tile-label">Fréquence</span>
@@ -781,82 +949,165 @@
           </article>
           <article class="card method-card">
             <span class="tile-label">Objectif</span>
-            <p class="tile-value">Suivre les failles critiques Windows/Cisco et les bonnes pratiques de sauvegarde.</p>
+            <p class="tile-value">Suivre les failles critiques Windows/Cisco, la sauvegarde 3-2-1 et les obligations RGPD/CNIL.</p>
           </article>
         </div>
 
-        <!-- 3 cartes d'articles récents (2026) avec modale de synthèse -->
-        <div class="grid-3 articles-grid">
-          <article class="card article-card">
-            <div class="article-top">
-              <span class="article-source">CERT-FR / ANSSI</span>
-              <span class="article-date">Octobre 2026</span>
-            </div>
-            <h3 class="article-title">
-              Durcissement Active Directory en PME : réduire la surface d'attaque Windows Server
-            </h3>
-            <p class="card-text">
-              Bonnes pratiques concrètes pour sécuriser les comptes à privilèges, appliquer les
-              correctifs critiques et limiter les mouvements latéraux.
-            </p>
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm article-btn"
-              data-article="ad-pme"
-            >
-              Lire la synthèse
-            </button>
-          </article>
+        <!-- Onglet 1 : Veille Technologique -->
+        <div
+          class="tab-panel"
+          id="panel-veille-tech"
+          role="tabpanel"
+          aria-labelledby="tab-veille-tech"
+          data-panel-group="veille"
+        >
+          <div class="grid-3 articles-grid">
+            <article class="card article-card">
+              <div class="article-top">
+                <span class="article-source">CERT-FR / ANSSI</span>
+                <span class="article-date">Octobre 2026</span>
+              </div>
+              <h3 class="article-title">
+                Durcissement Active Directory en PME : réduire la surface d'attaque Windows Server
+              </h3>
+              <p class="card-text">
+                Bonnes pratiques concrètes pour sécuriser les comptes à privilèges, appliquer les
+                correctifs critiques et limiter les mouvements latéraux.
+              </p>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm article-btn"
+                data-article="ad-pme"
+              >
+                Lire la synthèse
+              </button>
+            </article>
 
-          <article class="card article-card">
-            <div class="article-top">
-              <span class="article-source">Sécurité &amp; Sauvegarde</span>
-              <span class="article-date">Septembre 2026</span>
-            </div>
-            <h3 class="article-title">
-              De la règle 3-2-1 au modèle 3-2-1-1-0 face aux ransomwares modernes
-            </h3>
-            <p class="card-text">
-              Pourquoi une copie hors ligne ou immuable et des tests réguliers de restauration sont
-              devenus indispensables pour garantir la reprise d'activité.
-            </p>
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm article-btn"
-              data-article="backup-321"
-            >
-              Lire la synthèse
-            </button>
-          </article>
+            <article class="card article-card">
+              <div class="article-top">
+                <span class="article-source">Sécurité &amp; Sauvegarde</span>
+                <span class="article-date">Septembre 2026</span>
+              </div>
+              <h3 class="article-title">
+                De la règle 3-2-1 au modèle 3-2-1-1-0 face aux ransomwares modernes
+              </h3>
+              <p class="card-text">
+                Pourquoi une copie hors ligne ou immuable et des tests réguliers de restauration sont
+                devenus indispensables pour garantir la reprise d'activité.
+              </p>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm article-btn"
+                data-article="backup-321"
+              >
+                Lire la synthèse
+              </button>
+            </article>
 
-          <article class="card article-card">
-            <div class="article-top">
-              <span class="article-source">Réseaux &amp; Cisco</span>
-              <span class="article-date">Juillet 2026</span>
-            </div>
-            <h3 class="article-title">
-              Failles critiques sur équipements réseau et importance de la segmentation VLAN
-            </h3>
-            <p class="card-text">
-              Retour sur les alertes récentes concernant les équipements d'accès et l'intérêt
-              d'isoler les flux d'administration des postes utilisateurs.
-            </p>
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm article-btn"
-              data-article="cisco-vlan"
-            >
-              Lire la synthèse
-            </button>
-          </article>
+            <article class="card article-card">
+              <div class="article-top">
+                <span class="article-source">Réseaux &amp; Cisco</span>
+                <span class="article-date">Juillet 2026</span>
+              </div>
+              <h3 class="article-title">
+                Failles critiques sur équipements réseau et importance de la segmentation VLAN
+              </h3>
+              <p class="card-text">
+                Retour sur les alertes récentes concernant les équipements d'accès et l'intérêt
+                d'isoler les flux d'administration des postes utilisateurs.
+              </p>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm article-btn"
+                data-article="cisco-vlan"
+              >
+                Lire la synthèse
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Onglet 2 : Veille Juridique — RGPD & CNIL -->
+        <div
+          class="tab-panel"
+          id="panel-veille-juridique"
+          role="tabpanel"
+          aria-labelledby="tab-veille-juridique"
+          data-panel-group="veille"
+          hidden
+        >
+          <div class="grid-3 articles-grid">
+            <article class="card article-card">
+              <div class="article-top">
+                <span class="article-source">CNIL &bull; Article 33 RGPD</span>
+                <span class="article-date">2026</span>
+              </div>
+              <h3 class="article-title">
+                Notification de violation de données sous 72h à la CNIL
+              </h3>
+              <p class="card-text">
+                Délai impératif, critères de gravité et éléments à documenter lorsqu'une cyberattaque
+                ou une fuite compromet des données personnelles.
+              </p>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm article-btn"
+                data-article="cnil-72h"
+              >
+                Lire la synthèse
+              </button>
+            </article>
+
+            <article class="card article-card">
+              <div class="article-top">
+                <span class="article-source">CNIL / Légifrance</span>
+                <span class="article-date">2026</span>
+              </div>
+              <h3 class="article-title">
+                Article 32 du RGPD : obligations de sécurité des données personnelles
+              </h3>
+              <p class="card-text">
+                Mesures techniques et organisationnelles attendues en PME : gestion des droits NTFS/AD,
+                chiffrement, sauvegarde testée et résilience du SI.
+              </p>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm article-btn"
+                data-article="rgpd-art32"
+              >
+                Lire la synthèse
+              </button>
+            </article>
+
+            <article class="card article-card">
+              <div class="article-top">
+                <span class="article-source">CNIL &bull; Sanctions</span>
+                <span class="article-date">2026</span>
+              </div>
+              <h3 class="article-title">
+                Sanctions CNIL contre les PME : défaut de sécurité et mots de passe faibles
+              </h3>
+              <p class="card-text">
+                Retour sur les sanctions prononcées faute de politique de mots de passe robuste,
+                de mises à jour critiques ou de cloisonnement des accès.
+              </p>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm article-btn"
+                data-article="cnil-sanctions"
+              >
+                Lire la synthèse
+              </button>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         8. BILAN & CONTACT
+         9. BILAN & CONTACT
          ========================================================= -->
-    <section id="contact" class="section scroll-mt-20">
+    <section id="contact" class="section section-alt scroll-mt-20">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Échanger</span>
@@ -977,7 +1228,60 @@
   </footer>
 
   <!-- =========================================================
-       MODALE SYNTHÈSE VEILLE TECHNOLOGIQUE
+       MODALE ATELIERS PRO (A1–A4)
+       ========================================================= -->
+  <div
+    class="modal-overlay"
+    id="atelier-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="atelier-modal-title"
+    hidden
+  >
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div>
+          <span class="article-source" id="atelier-modal-code"></span>
+          <h3 class="modal-title" id="atelier-modal-title"></h3>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="close-atelier-modal"
+          aria-label="Fermer le détail de l'atelier"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="modal-body atelier-modal-body">
+        <div>
+          <h4 class="sub-heading">Contexte</h4>
+          <p id="atelier-modal-context" class="card-text"></p>
+        </div>
+        <div>
+          <h4 class="sub-heading">Travaux réalisés</h4>
+          <ul id="atelier-modal-tasks" class="modal-bullet-list"></ul>
+        </div>
+        <div>
+          <h4 class="sub-heading">Technologies utilisées</h4>
+          <div id="atelier-modal-tech" class="badge-group"></div>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer-between">
+        <div class="pdf-actions" id="atelier-modal-doc-actions">
+          <a id="atelier-modal-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            Ouvrir la documentation (PDF)
+          </a>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-atelier-modal-btn">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE SYNTHÈSE VEILLE TECHNOLOGIQUE & JURIDIQUE
        ========================================================= -->
   <div
     class="modal-overlay"
