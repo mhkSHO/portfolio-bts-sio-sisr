@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="description" content="Portfolio BTS SIO option SISR (Session 2027) de Mathieu Kaysavuk — Étudiant Administrateur Systèmes & Réseaux à INGETIS Paris.">
+  <title>Mathieu KAYSAVUK — Portfolio BTS SIO SISR (Session 2027)</title>
+
+  <!-- Empêche une requête 404 sur /favicon.ico -->
+  <link rel="icon" href="data:,">
+
+  <!-- Police Plus Jakarta Sans (HTTPS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Feuille de styles locale -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       BARRE DE NAVIGATION FIXE EN HAUT
+       ========================================================= -->
+  <header class="site-header" id="top-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" aria-label="Mathieu KAYSAVUK — Retour à l'accueil">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Mathieu KAYSAVUK</span>
+      </a>
+
+      <!-- Bouton menu burger (mobile) -->
+      <button
+        type="button"
+        class="burger-btn"
+        id="burger-btn"
+        aria-label="Ouvrir le menu de navigation"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </button>
+
+      <!-- 8 liens de navigation -->
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="#accueil" class="nav-link active" data-section="accueil">Accueil</a></li>
+          <li><a href="#presentation" class="nav-link" data-section="presentation">Présentation</a></li>
+          <li><a href="#stage" class="nav-link" data-section="stage">Stage</a></li>
+          <li><a href="#epreuves" class="nav-link" data-section="epreuves">Épreuves</a></li>
+          <li><a href="#competences" class="nav-link" data-section="competences">Compétences</a></li>
+          <li><a href="#documentation" class="nav-link" data-section="documentation">Documentation</a></li>
+          <li><a href="#veille" class="nav-link" data-section="veille">Veille</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         1. ACCUEIL
+         ========================================================= -->
+    <section id="accueil" class="hero scroll-mt-20">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <span class="hero-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          BTS SIO — Option SISR &bull; Session 2027
+        </span>
+
+        <h1 class="hero-title">Mathieu KAYSAVUK</h1>
+        <p class="hero-subtitle">Étudiant Administrateur Systèmes &amp; Réseaux</p>
+
+        <div class="hero-pills" aria-label="Domaines clés">
+          <span class="pill">Infrastructure &amp; Réseaux</span>
+          <span class="pill">Administration Systèmes</span>
+          <span class="pill">Support IT N1/N2</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#presentation" class="btn btn-primary">Découvrir mon parcours</a>
+          <a href="#epreuves" class="btn btn-secondary">Voir mes épreuves E5 / E6</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. PRÉSENTATION
+         ========================================================= -->
+    <section id="presentation" class="section scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Profil</span>
+          <h2 class="section-title">Présentation</h2>
+        </div>
+
+        <!-- 4 cartes d'identité -->
+        <div class="grid-4 identity-grid">
+          <article class="card info-tile">
+            <span class="tile-label">Identité</span>
+            <p class="tile-value">Mathieu Kaysavuk</p>
+          </article>
+          <article class="card info-tile">
+            <span class="tile-label">Âge</span>
+            <p class="tile-value">20 ans (Né le 03/08/2006)</p>
+          </article>
+          <article class="card info-tile">
+            <span class="tile-label">Formation</span>
+            <p class="tile-value">BTS SIO – Option SISR (INGETIS Paris, 2025–2027)</p>
+          </article>
+          <article class="card info-tile">
+            <span class="tile-label">Localisation</span>
+            <p class="tile-value">Île-de-France (Permis B &amp; A)</p>
+          </article>
+        </div>
+
+        <!-- Bloc À propos + Frise parcours & certifications -->
+        <div class="presentation-split">
+          <div class="card about-card">
+            <h3 class="card-heading">À propos de moi</h3>
+            <p class="card-text">
+              Étudiant en 2e année de BTS SIO spécialité SISR à INGETIS Paris, orienté administration
+              systèmes, réseaux TCP/IP, virtualisation et support informatique.
+            </p>
+            <p class="card-text">
+              Rigoureux et curieux, je consolide mes compétences techniques à travers mes projets
+              d'infrastructure, mes périodes de stage en entreprise et ma veille sur la sécurisation
+              des environnements PME.
+            </p>
+
+            <div class="certifications-box">
+              <h4 class="sub-heading">Certifications Cisco</h4>
+              <ul class="cert-list">
+                <li>
+                  <span class="cert-dot" aria-hidden="true"></span>
+                  Introduction à la cybersécurité
+                </li>
+                <li>
+                  <span class="cert-dot" aria-hidden="true"></span>
+                  Adressage du réseau et dépannage de base
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card timeline-card">
+            <h3 class="card-heading">Parcours académique</h3>
+            <ol class="timeline">
+              <li class="timeline-item">
+                <span class="timeline-date">2025 – 2027</span>
+                <h4 class="timeline-title">BTS SIO Option SISR — INGETIS Paris</h4>
+                <p class="timeline-desc">
+                  Solutions d'Infrastructure, Systèmes et Réseaux (Session 2027).
+                </p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2024 – 2025</span>
+                <h4 class="timeline-title">1re année BTS CIM</h4>
+                <p class="timeline-desc">
+                  Conception et Industrialisation en Microtechniques.
+                </p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-date">2024</span>
+                <h4 class="timeline-title">Baccalauréat Technologique STI2D (spécialité ITEC)</h4>
+                <p class="timeline-desc">Lycée Jean Rostand.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MON STAGE EN ENTREPRISE
+         ========================================================= -->
+    <section id="stage" class="section section-alt scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Expérience professionnelle</span>
+          <h2 class="section-title">Mon Stage en Entreprise</h2>
+        </div>
+
+        <!-- En-tête synthétique du stage -->
+        <div class="card stage-overview">
+          <div class="stage-meta-grid">
+            <div class="meta-block">
+              <span class="tile-label">Entreprise</span>
+              <p class="tile-value">SAS SUVAI — 32 avenue Pasteur, 93290 Tremblay-en-France</p>
+            </div>
+            <div class="meta-block">
+              <span class="tile-label">Poste</span>
+              <p class="tile-value">Assistant Administrateur Système et Réseau</p>
+            </div>
+            <div class="meta-block">
+              <span class="tile-label">Période</span>
+              <p class="tile-value">02/11/2026 au 04/12/2026 (5 semaines – Stage 2e année) + Stage 1re année (juin 2026)</p>
+            </div>
+            <div class="meta-block">
+              <span class="tile-label">Tuteur</span>
+              <p class="tile-value">Harnam (Administrateur Système et Réseau)</p>
+            </div>
+          </div>
+
+          <div class="stage-stack">
+            <span class="tile-label">Environnement technique</span>
+            <div class="badge-group">
+              <span class="tech-badge">Windows 10/11</span>
+              <span class="tech-badge">Windows Server</span>
+              <span class="tech-badge">Active Directory</span>
+              <span class="tech-badge">VMware</span>
+              <span class="tech-badge">Switchs &amp; Routeurs</span>
+              <span class="tech-badge">Ticketing (GLPI)</span>
+              <span class="tech-badge">Prise en main à distance</span>
+              <span class="tech-badge">Réseau LAN / RJ45</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 cartes de missions réalisées -->
+        <div class="grid-3 missions-grid">
+          <article class="card mission-card">
+            <span class="mission-num">01</span>
+            <h3 class="card-heading">Gestion du parc informatique</h3>
+            <p class="card-text">
+              Inventaire matériel et logiciel, préparation et mise à jour des postes Windows,
+              maintenance préventive et suivi de l'état des équipements.
+            </p>
+          </article>
+
+          <article class="card mission-card">
+            <span class="mission-num">02</span>
+            <h3 class="card-heading">Mise à disposition des services</h3>
+            <p class="card-text">
+              Création et gestion des comptes utilisateurs et droits d'accès, configuration des
+              dossiers partagés et imprimantes réseau, accompagnement des utilisateurs.
+            </p>
+          </article>
+
+          <article class="card mission-card">
+            <span class="mission-num">03</span>
+            <h3 class="card-heading">Support informatique N1/N2</h3>
+            <p class="card-text">
+              Réception et qualification des tickets d'incidents, diagnostic matériel, logiciel et
+              réseau, puis rédaction de procédures de dépannage.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. ÉPREUVES BTS SIO — SESSION 2027
+         ========================================================= -->
+    <section id="epreuves" class="section scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Examen BTS SIO</span>
+          <h2 class="section-title">Épreuves BTS SIO — Session 2027</h2>
+        </div>
+
+        <!-- Bloc Épreuve E5 -->
+        <div class="card exam-card">
+          <div class="exam-card-head">
+            <div>
+              <span class="exam-label">Épreuve E5</span>
+              <h3 class="card-heading">Tableau de synthèse (Session 2027)</h3>
+              <p class="card-text">
+                Récapitulatif officiel de l'ensemble des réalisations professionnelles menées en
+                formation et en stage, alignées sur les blocs de compétences du référentiel BTS SIO SISR.
+              </p>
+            </div>
+            <div class="pdf-actions">
+              <a
+                href="./docs/e5-synthese.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Ouvrir le PDF
+              </a>
+              <a
+                href="./docs/e5-synthese.pdf"
+                download="e5-synthese.pdf"
+                class="btn btn-secondary btn-sm"
+              >
+                Télécharger
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloc Épreuve E6 avec 2 onglets interactifs -->
+        <div class="card exam-card e6-card">
+          <div class="e6-top">
+            <div>
+              <span class="exam-label">Épreuve E6</span>
+              <h3 class="card-heading">Réalisations Professionnelles (Session 2027)</h3>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Choisir une réalisation E6">
+              <button
+                type="button"
+                class="tab-btn active"
+                role="tab"
+                id="tab-reseau"
+                aria-selected="true"
+                aria-controls="panel-reseau"
+                data-tab="reseau"
+              >
+                Réseau
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-systeme"
+                aria-selected="false"
+                aria-controls="panel-systeme"
+                data-tab="systeme"
+              >
+                Système
+              </button>
+            </div>
+          </div>
+
+          <!-- Onglet Réseau -->
+          <div
+            class="tab-panel"
+            id="panel-reseau"
+            role="tabpanel"
+            aria-labelledby="tab-reseau"
+          >
+            <h4 class="realisation-title">
+              Réalisation N°1 — Infrastructure Réseau (VLAN, Trunk 802.1Q, Routage Inter-VLAN, DHCP &amp; NAT/PAT)
+            </h4>
+            <p class="card-text">
+              Conception et déploiement d'une architecture réseau segmentée en plusieurs VLAN avec
+              liaisons Trunk 802.1Q entre commutateurs, routage Inter-VLAN (Router-on-a-Stick / L3),
+              attribution dynamique d'adresses IP via DHCP et translation d'adresses NAT/PAT pour
+              l'accès sécurisé vers Internet.
+            </p>
+            <div class="badge-group panel-badges">
+              <span class="tech-badge">VLAN &amp; 802.1Q</span>
+              <span class="tech-badge">Routage Inter-VLAN</span>
+              <span class="tech-badge">DHCP</span>
+              <span class="tech-badge">NAT / PAT</span>
+              <span class="tech-badge">Tests &amp; Validation</span>
+            </div>
+
+            <div class="pdf-subcard">
+              <div class="pdf-subcard-info">
+                <span class="pdf-icon" aria-hidden="true">PDF</span>
+                <div>
+                  <p class="pdf-title">Dossier technique — Réalisation N°1 (Réseau)</p>
+                  <p class="pdf-meta">Document PDF &bull; Fiche &amp; schéma d'architecture</p>
+                </div>
+              </div>
+              <div class="pdf-actions">
+                <a
+                  href="./docs/e6-reseau.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  Ouvrir le PDF
+                </a>
+                <a
+                  href="./docs/e6-reseau.pdf"
+                  download="e6-reseau.pdf"
+                  class="btn btn-secondary btn-sm"
+                >
+                  Télécharger
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglet Système -->
+          <div
+            class="tab-panel"
+            id="panel-systeme"
+            role="tabpanel"
+            aria-labelledby="tab-systeme"
+            hidden
+          >
+            <h4 class="realisation-title">
+              Réalisation N°2 — Administration Système &amp; Serveur de Fichiers (Windows Server)
+            </h4>
+            <p class="card-text">
+              Installation et administration d'un environnement Windows Server intégrant Active
+              Directory (AD DS), gestion structurée des Unités d'Organisation, comptes et groupes,
+              déploiement de partages SMB avec droits NTFS fins (AGDLP) et mise en place d'une
+              stratégie de sauvegarde fiable.
+            </p>
+            <div class="badge-group panel-badges">
+              <span class="tech-badge">Windows Server</span>
+              <span class="tech-badge">Active Directory</span>
+              <span class="tech-badge">Partages SMB</span>
+              <span class="tech-badge">Droits NTFS</span>
+              <span class="tech-badge">Sauvegardes</span>
+            </div>
+
+            <div class="pdf-subcard">
+              <div class="pdf-subcard-info">
+                <span class="pdf-icon" aria-hidden="true">PDF</span>
+                <div>
+                  <p class="pdf-title">Dossier technique — Réalisation N°2 (Système)</p>
+                  <p class="pdf-meta">Document PDF &bull; Procédure &amp; validation serveur</p>
+                </div>
+              </div>
+              <div class="pdf-actions">
+                <a
+                  href="./docs/e6-systeme.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  Ouvrir le PDF
+                </a>
+                <a
+                  href="./docs/e6-systeme.pdf"
+                  download="e6-systeme.pdf"
+                  class="btn btn-secondary btn-sm"
+                >
+                  Télécharger
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. COMPÉTENCES & CV
+         ========================================================= -->
+    <section id="competences" class="section section-alt scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Savoir-faire</span>
+          <h2 class="section-title">Compétences &amp; CV</h2>
+        </div>
+
+        <!-- 4 blocs de compétences -->
+        <div class="grid-2 skills-grid">
+          <article class="card skill-card">
+            <h3 class="card-heading">Réseaux</h3>
+            <div class="badge-group">
+              <span class="tech-badge">TCP/IP</span>
+              <span class="tech-badge">IPv4 / VLSM</span>
+              <span class="tech-badge">VLAN</span>
+              <span class="tech-badge">Routage (Statique, RIPv2, OSPF)</span>
+              <span class="tech-badge">DNS / DHCP</span>
+              <span class="tech-badge">Notions VPN &amp; Pare-feu</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <h3 class="card-heading">Systèmes</h3>
+            <div class="badge-group">
+              <span class="tech-badge">Windows 10/11</span>
+              <span class="tech-badge">Windows Server</span>
+              <span class="tech-badge">Active Directory</span>
+              <span class="tech-badge">Partages SMB</span>
+              <span class="tech-badge">Droits NTFS</span>
+              <span class="tech-badge">Bases Linux</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <h3 class="card-heading">Virtualisation &amp; Support</h3>
+            <div class="badge-group">
+              <span class="tech-badge">VMware</span>
+              <span class="tech-badge">VirtualBox</span>
+              <span class="tech-badge">Support N1/N2</span>
+              <span class="tech-badge">Ticketing</span>
+              <span class="tech-badge">Déploiement de postes</span>
+            </div>
+          </article>
+
+          <article class="card skill-card">
+            <h3 class="card-heading">Développement &amp; Outils</h3>
+            <div class="badge-group">
+              <span class="tech-badge">Bash</span>
+              <span class="tech-badge">PowerShell</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">HTML/CSS</span>
+              <span class="tech-badge">PHP</span>
+              <span class="tech-badge">MySQL</span>
+              <span class="tech-badge">Git / GitHub</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bloc Curriculum Vitae + expériences complémentaires -->
+        <div class="card cv-card">
+          <div class="cv-top">
+            <div>
+              <span class="exam-label">Curriculum Vitae</span>
+              <h3 class="card-heading">Consulter ou télécharger mon CV</h3>
+              <p class="card-text">
+                Version PDF à jour regroupant ma formation BTS SIO SISR, mes compétences techniques,
+                mes stages et mes expériences complémentaires.
+              </p>
+            </div>
+            <div class="pdf-actions">
+              <a
+                href="./docs/cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Ouvrir mon CV
+              </a>
+              <a
+                href="./docs/cv.pdf"
+                download="CV-Mathieu-Kaysavuk.pdf"
+                class="btn btn-secondary btn-sm"
+              >
+                Télécharger le CV (PDF)
+              </a>
+            </div>
+          </div>
+
+          <div class="extra-exp">
+            <h4 class="sub-heading">Expériences &amp; Projets complémentaires</h4>
+            <div class="grid-2 extra-exp-grid">
+              <div class="extra-item">
+                <p class="extra-title">Employé polyvalent — Carrefour Villepinte</p>
+                <p class="extra-meta">2025 – 2026 &bull; Sens du service, organisation, travail en équipe et gestion des priorités.</p>
+              </div>
+              <div class="extra-item">
+                <p class="extra-title">Projet collectif — Application mobile « Scan Macro »</p>
+                <p class="extra-meta">Publiée sur Google Play &bull; Travail collaboratif, suivi de projet et mise en production.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. DOCUMENTATION TECHNIQUE
+         ========================================================= -->
+    <section id="documentation" class="section scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Procédures &amp; Guides</span>
+          <h2 class="section-title">Documentation Technique</h2>
+        </div>
+
+        <div class="grid-2 docs-grid">
+          <article class="card doc-card">
+            <div class="doc-card-body">
+              <span class="pdf-icon" aria-hidden="true">PDF</span>
+              <div>
+                <h3 class="doc-title">Documentation — Serveur de fichiers Windows Server &amp; Sauvegardes</h3>
+                <p class="pdf-meta">Document PDF &bull; Téléchargement direct</p>
+              </div>
+            </div>
+            <div class="pdf-actions">
+              <a
+                href="./docs/doc-serveur-fichiers.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Ouvrir le PDF
+              </a>
+              <a
+                href="./docs/doc-serveur-fichiers.pdf"
+                download="doc-serveur-fichiers.pdf"
+                class="btn btn-secondary btn-sm"
+              >
+                Télécharger
+              </a>
+            </div>
+          </article>
+
+          <article class="card doc-card">
+            <div class="doc-card-body">
+              <span class="pdf-icon" aria-hidden="true">PDF</span>
+              <div>
+                <h3 class="doc-title">Procédure — Configuration VLAN, Trunk 802.1Q &amp; Routage Inter-VLAN</h3>
+                <p class="pdf-meta">Document PDF &bull; Téléchargement direct</p>
+              </div>
+            </div>
+            <div class="pdf-actions">
+              <a
+                href="./docs/doc-vlan-routage.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Ouvrir le PDF
+              </a>
+              <a
+                href="./docs/doc-vlan-routage.pdf"
+                download="doc-vlan-routage.pdf"
+                class="btn btn-secondary btn-sm"
+              >
+                Télécharger
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. VEILLE TECHNOLOGIQUE
+         ========================================================= -->
+    <section id="veille" class="section section-alt scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Cybersécurité &amp; Résilience</span>
+          <h2 class="section-title">Veille Technologique</h2>
+          <p class="section-subtitle">
+            Sujet : <strong>La sécurisation des infrastructures PME et la stratégie de sauvegarde 3-2-1</strong>
+          </p>
+        </div>
+
+        <!-- Méthodologie (3 cartes) -->
+        <div class="grid-3 method-grid">
+          <article class="card method-card">
+            <span class="tile-label">Outils</span>
+            <p class="tile-value">Feedly, CERT-FR, Google Alerts</p>
+          </article>
+          <article class="card method-card">
+            <span class="tile-label">Fréquence</span>
+            <p class="tile-value">Hebdomadaire</p>
+          </article>
+          <article class="card method-card">
+            <span class="tile-label">Objectif</span>
+            <p class="tile-value">Suivre les failles critiques Windows/Cisco et les bonnes pratiques de sauvegarde.</p>
+          </article>
+        </div>
+
+        <!-- 3 cartes d'articles récents (2026) avec modale de synthèse -->
+        <div class="grid-3 articles-grid">
+          <article class="card article-card">
+            <div class="article-top">
+              <span class="article-source">CERT-FR / ANSSI</span>
+              <span class="article-date">Octobre 2026</span>
+            </div>
+            <h3 class="article-title">
+              Durcissement Active Directory en PME : réduire la surface d'attaque Windows Server
+            </h3>
+            <p class="card-text">
+              Bonnes pratiques concrètes pour sécuriser les comptes à privilèges, appliquer les
+              correctifs critiques et limiter les mouvements latéraux.
+            </p>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm article-btn"
+              data-article="ad-pme"
+            >
+              Lire la synthèse
+            </button>
+          </article>
+
+          <article class="card article-card">
+            <div class="article-top">
+              <span class="article-source">Sécurité &amp; Sauvegarde</span>
+              <span class="article-date">Septembre 2026</span>
+            </div>
+            <h3 class="article-title">
+              De la règle 3-2-1 au modèle 3-2-1-1-0 face aux ransomwares modernes
+            </h3>
+            <p class="card-text">
+              Pourquoi une copie hors ligne ou immuable et des tests réguliers de restauration sont
+              devenus indispensables pour garantir la reprise d'activité.
+            </p>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm article-btn"
+              data-article="backup-321"
+            >
+              Lire la synthèse
+            </button>
+          </article>
+
+          <article class="card article-card">
+            <div class="article-top">
+              <span class="article-source">Réseaux &amp; Cisco</span>
+              <span class="article-date">Juillet 2026</span>
+            </div>
+            <h3 class="article-title">
+              Failles critiques sur équipements réseau et importance de la segmentation VLAN
+            </h3>
+            <p class="card-text">
+              Retour sur les alertes récentes concernant les équipements d'accès et l'intérêt
+              d'isoler les flux d'administration des postes utilisateurs.
+            </p>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm article-btn"
+              data-article="cisco-vlan"
+            >
+              Lire la synthèse
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. BILAN & CONTACT
+         ========================================================= -->
+    <section id="contact" class="section scroll-mt-20">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Échanger</span>
+          <h2 class="section-title">Bilan &amp; Contact</h2>
+        </div>
+
+        <!-- Bilan des stages en 3 points clés -->
+        <div class="grid-3 bilan-grid">
+          <article class="card bilan-card">
+            <span class="bilan-tag">01 &bull; Terrain</span>
+            <h3 class="card-heading">Support N1/N2</h3>
+            <p class="card-text">
+              Autonomie sur la prise en charge des tickets, le diagnostic structuré et
+              l'accompagnement quotidien des utilisateurs.
+            </p>
+          </article>
+          <article class="card bilan-card">
+            <span class="bilan-tag">02 &bull; Infrastructure</span>
+            <h3 class="card-heading">Administration Systèmes &amp; Réseaux</h3>
+            <p class="card-text">
+              Mise en pratique concrète de Windows Server, Active Directory, de la virtualisation
+              VMware et de la gestion du réseau local.
+            </p>
+          </article>
+          <article class="card bilan-card">
+            <span class="bilan-tag">03 &bull; Projet pro</span>
+            <h3 class="card-heading">Objectif : devenir Administrateur Systèmes et Réseaux</h3>
+            <p class="card-text">
+              Poursuivre ma montée en compétence sur les infrastructures résilientes, la sécurité
+              et l'automatisation des tâches d'administration.
+            </p>
+          </article>
+        </div>
+
+        <!-- Coordonnées directes + Formulaire de contact -->
+        <div class="contact-split">
+          <div class="card contact-info-card">
+            <h3 class="card-heading">Coordonnées directes</h3>
+            <p class="card-text">
+              Disponible pour échanger autour de mon portfolio BTS SIO SISR, d'une opportunité
+              professionnelle ou d'une poursuite d'études en alternance.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="tile-label">Email</span>
+                <a href="mailto:kaysavukmathieu6@outlook.com" class="contact-link">
+                  kaysavukmathieu6@outlook.com
+                </a>
+              </li>
+              <li>
+                <span class="tile-label">Téléphone</span>
+                <a href="tel:+33749510921" class="contact-link">
+                  07 49 51 09 21
+                </a>
+              </li>
+              <li>
+                <span class="tile-label">GitHub</span>
+                <a
+                  href="https://github.com/mhkSHO"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link"
+                >
+                  https://github.com/mhkSHO
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card contact-form-card">
+            <h3 class="card-heading">Envoyer un message</h3>
+
+            <div id="contact-error" class="form-banner form-banner-error" role="alert" hidden></div>
+            <div id="contact-success" class="form-banner form-banner-success" role="status" aria-live="polite" hidden>
+              Merci pour votre message ! Votre demande a bien été enregistrée.
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nom">Nom <span class="req">*</span></label>
+                  <input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="family-name" required>
+                </div>
+                <div class="form-group">
+                  <label for="prenom">Prénom <span class="req">*</span></label>
+                  <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" autocomplete="given-name" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="prenom.nom@exemple.fr" autocomplete="email" required>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span class="req">*</span></label>
+                <textarea id="message" name="message" rows="4" placeholder="Votre message..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2027 Mathieu Kaysavuk — Portfolio BTS SIO SISR</p>
+      <a href="#accueil" class="back-top-link">Haut de page &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALE SYNTHÈSE VEILLE TECHNOLOGIQUE
+       ========================================================= -->
+  <div
+    class="modal-overlay"
+    id="veille-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="veille-modal-title"
+    hidden
+  >
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div>
+          <span class="article-source" id="veille-modal-meta"></span>
+          <h3 class="modal-title" id="veille-modal-title"></h3>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="close-veille-modal"
+          aria-label="Fermer la synthèse"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="veille-modal-content" class="card-text"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="close-veille-modal-btn">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script JavaScript local -->
+  <script src="./script.js"></script>
+</body>
+</html>
