@@ -1,0 +1,133 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2001 >>
+stream
+0.059 0.090 0.165 rg
+0 745 595 97 re f
+0.024 0.714 0.831 rg
+0 742 595 3 re f
+BT
+0.133 0.827 0.933 rg
+/F2 9 Tf
+48 815 Td
+(ATELIER PROFESSIONNEL A2 - BTS SIO SISR) Tj
+0.973 0.980 0.988 rg
+/F2 16 Tf
+0 -22 Td
+(Projet GLPI - Gestion de parc & Ticketing N1/N2) Tj
+0.796 0.835 0.882 rg
+/F1 10 Tf
+0 -20 Td
+(Mathieu KAYSAVUK | INGETIS Paris | Session 2027) Tj
+ET
+0.024 0.714 0.831 rg
+48 698 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 702 Td
+(Contexte) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 684 Td
+(Mise en place d'une plateforme ITSM \(GLPI\) pour recenser automatiquement le patrimoine informatique) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 670 Td
+(et industrialiser le suivi des demandes d'assistance et incidents N1/N2.) Tj
+ET
+0.024 0.714 0.831 rg
+48 636 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 640 Td
+(Travaux realises) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 622 Td
+(- Deploiement de GLPI \(serveur web, PHP, base de donnees MySQL/MariaDB\).) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 608 Td
+(- Configuration de l'inventaire automatise des postes Windows/Linux et peripheriques reseau.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 594 Td
+(- Parametrage des entites, profils utilisateurs, categories d'incidents et groupes de support.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 580 Td
+(- Mise en place des SLA \(delais de prise en charge et de resolution\) et regles d'escalade.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 566 Td
+(- Creation d'une base de connaissances interne regroupant les procedures de depannage recurrentes.) Tj
+ET
+0.024 0.714 0.831 rg
+48 532 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 536 Td
+(Technologies utilisees) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 518 Td
+(GLPI, MySQL, Inventaire automatise, Ticketing N1/N2, SLA, Documentation IT.) Tj
+ET
+0.85 0.88 0.91 rg
+48 44 499 0.8 re f
+BT
+0.45 0.50 0.56 rg
+/F1 8.5 Tf
+48 28 Td
+(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027 - INGETIS Paris | Portfolio : https://mhksho.github.io/portfolio-bts-sio-sisr/) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2502
+%%EOF

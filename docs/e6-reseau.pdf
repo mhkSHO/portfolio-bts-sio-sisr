@@ -15,26 +15,175 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 546 >>
+<< /Length 3796 >>
 stream
+0.059 0.090 0.165 rg
+0 745 595 97 re f
+0.024 0.714 0.831 rg
+0 742 595 3 re f
 BT
-/F2 20 Tf
-56 760 Td
-(Epreuve E6 - Realisation N1 : Infrastructure Reseau) Tj
-/F1 12 Tf
-0 -28 Td
-(VLAN, Trunk 802.1Q, Routage Inter-VLAN, DHCP & NAT/PAT) Tj
-0 -26 Td
-(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027) Tj
-0 -18 Td
-(Document modele pret a etre remplace par votre fiche technique finale E6 Reseau.) Tj
-0 -18 Td
-(Perimetre : Segmentation VLAN, liaisons Trunk 802.1Q, routage Inter-VLAN,) Tj
-0 -18 Td
-(attribution DHCP et translation d'adresses NAT/PAT.) Tj
-0 -18 Td
-(Emplacement du fichier : docs/e6-reseau.pdf) Tj
-0 -18 Td
+0.133 0.827 0.933 rg
+/F2 9 Tf
+48 815 Td
+(BTS SIO OPTION SISR - SESSION 2027 - EPREUVE E6 \(PRATIQUE\)) Tj
+0.973 0.980 0.988 rg
+/F2 16 Tf
+0 -22 Td
+(Fiche de situation 1 - Infrastructure Reseau \(Cisco\)) Tj
+0.796 0.835 0.882 rg
+/F1 10 Tf
+0 -20 Td
+(Candidat : KAYSAVUK Mathieu | VLAN, Trunk 802.1Q, Inter-VLAN, DHCP & NAT/PAT) Tj
+ET
+0.024 0.714 0.831 rg
+48 698 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 702 Td
+(1. Contexte et objectif de la realisation) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 684 Td
+(Deploiement d'une architecture reseau segmentee pour une PME sur equipements Cisco \(Routeur ISR +) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 670 Td
+(Switch L2 Cisco 2960\) afin d'isoler le reseau d'administration/serveurs \(VLAN 10\) du reseau des) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 656 Td
+(postes utilisateurs \(VLAN 20\), automatiser l'adressage IP \(DHCP\) et fournir un acces Internet NAT/PAT.) Tj
+ET
+0.024 0.714 0.831 rg
+48 622 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 626 Td
+(2. Competences SISR mobilisees) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 608 Td
+(- Concevoir une solution d'infrastructure reseau \(plan d'adressage IPv4 / VLSM, segmentation VLAN\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 594 Td
+(- Installer, tester et deployer une solution d'infrastructure reseau \(CLI Cisco IOS\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 580 Td
+(- Exploiter, depanner et superviser une solution d'infrastructure reseau) Tj
+ET
+0.024 0.714 0.831 rg
+48 546 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 550 Td
+(3. Plan d'adressage IPv4 retenu) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 532 Td
+(- WAN \(FAI\)          : 203.0.113.0/30  | Routeur G0/1 : 203.0.113.2 | Passerelle FAI : 203.0.113.1) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 518 Td
+(- VLAN 10 \(Admin\)    : 10.10.10.0/29   | Sous-interface G0/0.10 : 10.10.10.1 \(masque 255.255.255.248\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 504 Td
+(- VLAN 20 \(Users\)    : 10.10.20.0/29   | Sous-interface G0/0.20 : 10.10.20.1 | Pool DHCP : .2 a .6) Tj
+ET
+0.024 0.714 0.831 rg
+48 470 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 474 Td
+(4. Travaux realises sur Cisco IOS) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 456 Td
+(- Creation des VLAN 10 et VLAN 20 sur le switch Cisco 2960 et affectation des ports d'acces.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 442 Td
+(- Configuration du lien Trunk 802.1Q \(switchport mode trunk\) entre le switch 2960 et le routeur ISR.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 428 Td
+(- Configuration du routage Inter-VLAN \(router-on-a-stick\) avec encapsulation dot1Q sur G0/0.10 et G0/0.20.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 414 Td
+(- Configuration du service DHCP \(ip dhcp pool VLAN20 + ip dhcp excluded-address 10.10.20.1\).) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 400 Td
+(- Configuration NAT/PAT \(ip nat inside/outside, ACL standard, ip nat inside source list 1 interface G0/1 overload\).) Tj
+ET
+0.024 0.714 0.831 rg
+48 366 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 370 Td
+(5. Tests et validation) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 352 Td
+(- Attribution dynamique validee sur PC1 \(10.10.20.2\) et PC2 \(10.10.20.3\) via ipconfig /all.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 338 Td
+(- Verification des tables de routage \(show ip route\), Trunk \(show interfaces trunk\) et translations NAT.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 324 Td
+(- Connectivite validee : ping inter-postes, ping passerelle 10.10.20.1, inter-VLAN et acces Internet.) Tj
+ET
+0.85 0.88 0.91 rg
+48 44 499 0.8 re f
+BT
+0.45 0.50 0.56 rg
+/F1 8.5 Tf
+48 28 Td
+(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027 - INGETIS Paris | Portfolio : https://mhksho.github.io/portfolio-bts-sio-sisr/) Tj
 ET
 endstream
 endobj
@@ -50,5 +199,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-1046
+4297
 %%EOF

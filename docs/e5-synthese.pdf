@@ -15,24 +15,181 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 464 >>
+<< /Length 4112 >>
 stream
+0.059 0.090 0.165 rg
+0 745 595 97 re f
+0.024 0.714 0.831 rg
+0 742 595 3 re f
 BT
-/F2 20 Tf
-56 760 Td
-(Epreuve E5 - Tableau de synthese \(Session 2027\)) Tj
-/F1 12 Tf
-0 -28 Td
-(Mathieu KAYSAVUK - BTS SIO Option SISR \(INGETIS Paris\)) Tj
-0 -26 Td
-(Document modele pret a etre remplace par votre tableau de synthese officiel E5.) Tj
-0 -18 Td
-(Formation : BTS SIO - Option SISR \(2025-2027\)) Tj
-0 -18 Td
-(Stage : SAS SUVAI - Assistant Administrateur Systeme et Reseau) Tj
-0 -18 Td
-(Emplacement du fichier : docs/e5-synthese.pdf) Tj
-0 -18 Td
+0.133 0.827 0.933 rg
+/F2 9 Tf
+48 815 Td
+(BTS SERVICES INFORMATIQUES AUX ORGANISATIONS - SESSION 2027) Tj
+0.973 0.980 0.988 rg
+/F2 16 Tf
+0 -22 Td
+(Epreuve E5 - Tableau de synthese des realisations) Tj
+0.796 0.835 0.882 rg
+/F1 10 Tf
+0 -20 Td
+(Candidat : KAYSAVUK Mathieu | Option : SISR | Centre : INGETIS Paris) Tj
+ET
+0.024 0.714 0.831 rg
+48 698 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 702 Td
+(1. Blocs de competences du referentiel BTS SIO \(Bloc 1 - Support et mise a disposition\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 684 Td
+(B1.1 Gerer le patrimoine informatique | B1.2 Repondre aux incidents et demandes d'assistance) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 670 Td
+(B1.3 Developper la presence en ligne | B1.4 Travailler en mode projet) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 656 Td
+(B1.5 Mettre a disposition un service informatique | B1.6 Organiser son developpement professionnel) Tj
+ET
+0.024 0.714 0.831 rg
+48 622 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 626 Td
+(2. Realisations en cours de formation \(INGETIS Paris : 2025 - 2027\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 608 Td
+(- Atelier A1 : Deploiement Controleur de Domaine Windows Server \(AD DS, UO, GPO, DNS/DHCP\) [B1.1, B1.5]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 594 Td
+(- Atelier A2 : Mise en place GLPI \(inventaire automatise, ticketing N1/N2, SLA, base de connaissances\) [B1.1, B1.2, B1.5]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 580 Td
+(- Atelier A3 : Analyse des risques PME \(EBIOS RM\), durcissement Windows/reseau, sauvegarde 3-2-1 [B1.1, B1.4]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 566 Td
+(- Atelier A4 : Architecture reseau Cisco \(IPv4/VLSM, VLAN, Trunk 802.1Q, RIPv2/OSPF, NAT/PAT\) [B1.1, B1.4, B1.5]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 552 Td
+(- Creation et deploiement HTTPS du Portfolio BTS SIO SISR & veille technologique/juridique [B1.3, B1.6]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 538 Td
+(- Certifications : Cisco \(Cybersecurite, Adressage reseau\), CNIL Atelier RGPD \(6/6\), ANSSI SecNumacademie [B1.6]) Tj
+ET
+0.024 0.714 0.831 rg
+48 504 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 508 Td
+(3. Realisations en milieu professionnel - Stage 1re annee \(SAS SUVAI - Juin 2026\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 490 Td
+(- Inventaire materiel/logiciel du parc informatique et maintenance preventive des postes Windows [B1.1]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 476 Td
+(- Support utilisateurs N1/N2 : qualification des incidents materiels, logiciels et reseau LAN/RJ45 [B1.2]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 462 Td
+(- Configuration des postes clients, imprimantes reseau et redaction de procedures de depannage [B1.5]) Tj
+ET
+0.024 0.714 0.831 rg
+48 428 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 432 Td
+(4. Realisations en milieu professionnel - Stage 2e annee \(SAS SUVAI - 02/11/2026 au 04/12/2026\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 414 Td
+(- Administration comptes utilisateurs, groupes, droits d'acces et dossiers partages Windows Server/AD [B1.1, B1.5]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 400 Td
+(- Suivi des incidents sous outil de ticketing \(GLPI\) et prise en main a distance des postes [B1.2]) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 386 Td
+(- Conception et mise en ligne HTTPS du site vitrine du restaurant SUVAI \(GitHub Pages\) [B1.3, B1.4]) Tj
+ET
+0.024 0.714 0.831 rg
+48 352 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 356 Td
+(5. Acces aux productions et justificatifs) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 338 Td
+(Portfolio en ligne : https://mhksho.github.io/portfolio-bts-sio-sisr/) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 324 Td
+(Site vitrine SAS SUVAI : https://mhksho.github.io/suvai-restaurant/) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 310 Td
+(Code source & depots : https://github.com/mhkSHO) Tj
+ET
+0.85 0.88 0.91 rg
+48 44 499 0.8 re f
+BT
+0.45 0.50 0.56 rg
+/F1 8.5 Tf
+48 28 Td
+(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027 - INGETIS Paris | Portfolio : https://mhksho.github.io/portfolio-bts-sio-sisr/) Tj
 ET
 endstream
 endobj
@@ -48,5 +205,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-964
+4613
 %%EOF

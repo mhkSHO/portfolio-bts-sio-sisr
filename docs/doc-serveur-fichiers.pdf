@@ -15,22 +15,91 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 390 >>
+<< /Length 1810 >>
 stream
+0.059 0.090 0.165 rg
+0 745 595 97 re f
+0.024 0.714 0.831 rg
+0 742 595 3 re f
 BT
-/F2 20 Tf
-56 760 Td
-(Documentation - Serveur de fichiers & Sauvegardes) Tj
-/F1 12 Tf
-0 -28 Td
-(Windows Server, Partages SMB, Droits NTFS et strategie 3-2-1) Tj
-0 -26 Td
-(Mathieu KAYSAVUK - BTS SIO Option SISR) Tj
-0 -18 Td
-(Document modele pret a etre remplace par votre documentation technique finale.) Tj
-0 -18 Td
-(Emplacement du fichier : docs/doc-serveur-fichiers.pdf) Tj
-0 -18 Td
+0.133 0.827 0.933 rg
+/F2 9 Tf
+48 815 Td
+(DOCUMENTATION TECHNIQUE - BTS SIO SISR) Tj
+0.973 0.980 0.988 rg
+/F2 16 Tf
+0 -22 Td
+(Serveur de fichiers Windows Server & Sauvegardes) Tj
+0.796 0.835 0.882 rg
+/F1 10 Tf
+0 -20 Td
+(Mathieu KAYSAVUK | Procedure d'administration systeme) Tj
+ET
+0.024 0.714 0.831 rg
+48 698 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 702 Td
+(1. Objectif de la documentation) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 684 Td
+(Decrire les etapes de deploiement, de securisation NTFS/SMB et de sauvegarde d'un serveur de) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 670 Td
+(fichiers Windows Server integre a un domaine Active Directory.) Tj
+ET
+0.024 0.714 0.831 rg
+48 636 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 640 Td
+(2. Etapes principales) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 622 Td
+(- Preparation de la VM Windows Server sous VMware \(IP statique, nom d'hote, jonction au domaine\).) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 608 Td
+(- Installation du role Services de fichiers et de stockage, creation de l'arborescence partagee.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 594 Td
+(- Application des droits NTFS selon AGDLP \(Comptes -> Groupes Globaux -> Groupes Locaux -> Droits\).) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 580 Td
+(- Desactivation de l'heritage sur les repertoires sensibles et verification des droits effectifs.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 566 Td
+(- Configuration de la sauvegarde planifiee et procedure de test de restauration periodique.) Tj
+ET
+0.85 0.88 0.91 rg
+48 44 499 0.8 re f
+BT
+0.45 0.50 0.56 rg
+/F1 8.5 Tf
+48 28 Td
+(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027 - INGETIS Paris | Portfolio : https://mhksho.github.io/portfolio-bts-sio-sisr/) Tj
 ET
 endstream
 endobj
@@ -46,5 +115,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-890
+2311
 %%EOF

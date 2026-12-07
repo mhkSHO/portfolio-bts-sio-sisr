@@ -15,26 +15,169 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 577 >>
+<< /Length 3684 >>
 stream
+0.059 0.090 0.165 rg
+0 745 595 97 re f
+0.024 0.714 0.831 rg
+0 742 595 3 re f
 BT
-/F2 20 Tf
-56 760 Td
-(Epreuve E6 - Realisation N2 : Administration Systeme) Tj
-/F1 12 Tf
-0 -28 Td
-(Windows Server, Active Directory, Partages SMB & Droits NTFS) Tj
-0 -26 Td
-(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027) Tj
-0 -18 Td
-(Document modele pret a etre remplace par votre fiche technique finale E6 Systeme.) Tj
-0 -18 Td
-(Perimetre : Deploiement Windows Server, gestion Active Directory \(AD DS\),) Tj
-0 -18 Td
-(serveur de fichiers avec partages SMB, permissions NTFS et sauvegardes.) Tj
-0 -18 Td
-(Emplacement du fichier : docs/e6-systeme.pdf) Tj
-0 -18 Td
+0.133 0.827 0.933 rg
+/F2 9 Tf
+48 815 Td
+(BTS SIO OPTION SISR - SESSION 2027 - EPREUVE E6 \(PRATIQUE\)) Tj
+0.973 0.980 0.988 rg
+/F2 16 Tf
+0 -22 Td
+(Fiche de situation 2 - Serveur de Fichiers Windows Server) Tj
+0.796 0.835 0.882 rg
+/F1 10 Tf
+0 -20 Td
+(Candidat : KAYSAVUK Mathieu | VMware, Active Directory, SMB, NTFS & Sauvegardes) Tj
+ET
+0.024 0.714 0.831 rg
+48 698 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 702 Td
+(1. Contexte et objectif de la realisation) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 684 Td
+(Mise en place d'un serveur de fichiers Windows Server virtualise sous VMware et integre au domaine) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 670 Td
+(Active Directory afin de centraliser les donnees metier d'une PME, appliquer le principe du moindre) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 656 Td
+(privilege \(droits NTFS / SMB\) et garantir la continuite d'activite par sauvegardes automatisees.) Tj
+ET
+0.024 0.714 0.831 rg
+48 622 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 626 Td
+(2. Competences SISR mobilisees) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 608 Td
+(- Concevoir et deployer une solution d'infrastructure systeme \(Windows Server, AD DS, VMware\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 594 Td
+(- Administrer les identites, groupes de securite et niveaux d'habilitation \(methode AGDLP\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 580 Td
+(- Assurer la disponibilite et la resilience des donnees \(sauvegarde automatisee & tests de restauration\)) Tj
+ET
+0.024 0.714 0.831 rg
+48 546 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 550 Td
+(3. Architecture et ressources mises en oeuvre) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 532 Td
+(- Hyperviseur : VMware \(VM Windows Server Controleur de Domaine / Fichiers + postes clients Windows 10/11\).) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 518 Td
+(- Annuaire Active Directory : Unites d'Organisation par service \(Direction, Administration, Technique\).) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 504 Td
+(- Stockage dedie aux dossiers partages : volume separe pour isoler les donnees du systeme d'exploitation.) Tj
+ET
+0.024 0.714 0.831 rg
+48 470 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 474 Td
+(4. Travaux realises) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 456 Td
+(- Deploiement de Windows Server, configuration reseau IP fixe, DNS et integration Active Directory.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 442 Td
+(- Creation des comptes utilisateurs, groupes globaux/locaux et affectation des droits NTFS sans heritage abusif.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 428 Td
+(- Publication des partages SMB et montage automatique des lecteurs reseau via GPO.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 414 Td
+(- Planification de sauvegardes automatisees \(Windows Server Backup\) selon la logique 3-2-1.) Tj
+ET
+0.024 0.714 0.831 rg
+48 380 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 384 Td
+(5. Tests et validation) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 366 Td
+(- Tests d'acces croises par profil utilisateur : lecture/ecriture autorisee uniquement sur les dossiers du service.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 352 Td
+(- Verification des refus d'acces sur les dossiers restreints \(Direction\) et controle des journaux d'evenements.) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 338 Td
+(- Test complet de restauration d'un fichier supprime pour valider l'integrite des sauvegardes.) Tj
+ET
+0.85 0.88 0.91 rg
+48 44 499 0.8 re f
+BT
+0.45 0.50 0.56 rg
+/F1 8.5 Tf
+48 28 Td
+(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027 - INGETIS Paris | Portfolio : https://mhksho.github.io/portfolio-bts-sio-sisr/) Tj
 ET
 endstream
 endobj
@@ -50,5 +193,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-1077
+4185
 %%EOF

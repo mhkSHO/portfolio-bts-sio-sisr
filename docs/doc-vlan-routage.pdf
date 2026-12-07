@@ -15,22 +15,105 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 391 >>
+<< /Length 2009 >>
 stream
+0.059 0.090 0.165 rg
+0 745 595 97 re f
+0.024 0.714 0.831 rg
+0 742 595 3 re f
 BT
-/F2 20 Tf
-56 760 Td
-(Procedure - VLAN, Trunk 802.1Q & Routage Inter-VLAN) Tj
-/F1 12 Tf
-0 -28 Td
-(Configuration commutateurs, routeur et verification de connectivite) Tj
-0 -26 Td
-(Mathieu KAYSAVUK - BTS SIO Option SISR) Tj
-0 -18 Td
-(Document modele pret a etre remplace par votre procedure technique finale.) Tj
-0 -18 Td
-(Emplacement du fichier : docs/doc-vlan-routage.pdf) Tj
-0 -18 Td
+0.133 0.827 0.933 rg
+/F2 9 Tf
+48 815 Td
+(PROCEDURE TECHNIQUE - BTS SIO SISR) Tj
+0.973 0.980 0.988 rg
+/F2 16 Tf
+0 -22 Td
+(Configuration VLAN, Trunk 802.1Q & Routage Inter-VLAN) Tj
+0.796 0.835 0.882 rg
+/F1 10 Tf
+0 -20 Td
+(Mathieu KAYSAVUK | Procedure reseau Cisco IOS) Tj
+ET
+0.024 0.714 0.831 rg
+48 698 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 702 Td
+(1. Objectif de la procedure) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 684 Td
+(Configurer la segmentation VLAN sur un switch Cisco 2960, le lien Trunk 802.1Q et le routage) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 670 Td
+(Inter-VLAN \(router-on-a-stick\) sur un routeur Cisco ISR avec DHCP et NAT/PAT.) Tj
+ET
+0.024 0.714 0.831 rg
+48 636 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 640 Td
+(2. Commandes cles \(Switch Cisco 2960\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 622 Td
+(- vlan 10 / name ADMIN ; vlan 20 / name UTILISATEURS) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 608 Td
+(- interface range fa0/1-10 : switchport mode access / switchport access vlan 20) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 594 Td
+(- interface gi0/1 : switchport mode trunk / switchport trunk allowed vlan 10,20) Tj
+ET
+0.024 0.714 0.831 rg
+48 560 499 1 re f
+BT
+0.059 0.090 0.165 rg
+/F2 11 Tf
+48 564 Td
+(3. Commandes cles \(Routeur Cisco ISR\)) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 546 Td
+(- interface g0/0.10 : encapsulation dot1Q 10 / ip address 10.10.10.1 255.255.255.248) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 532 Td
+(- interface g0/0.20 : encapsulation dot1Q 20 / ip address 10.10.20.1 255.255.255.248) Tj
+ET
+BT
+0.18 0.22 0.28 rg
+/F1 9.5 Tf
+48 518 Td
+(- Verification : show vlan brief | show interfaces trunk | show ip route | show ip nat translations) Tj
+ET
+0.85 0.88 0.91 rg
+48 44 499 0.8 re f
+BT
+0.45 0.50 0.56 rg
+/F1 8.5 Tf
+48 28 Td
+(Mathieu KAYSAVUK - BTS SIO Option SISR - Session 2027 - INGETIS Paris | Portfolio : https://mhksho.github.io/portfolio-bts-sio-sisr/) Tj
 ET
 endstream
 endobj
@@ -46,5 +129,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-891
+2510
 %%EOF

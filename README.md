@@ -1,65 +1,65 @@
 # Portfolio BTS SIO Option SISR — Mathieu KAYSAVUK (Session 2027)
 
-Site web de portfolio monopage (single-page), sobre, rapide et 100 % responsive conçu pour **Mathieu Kaysavuk**, étudiant en 2e année de **BTS SIO option SISR** à **INGETIS Paris** (Session 2027).
+Site web de portfolio monopage (single-page), sobre, rapide et 100 % responsive conçu selon le **synoptique officiel BTS SIO option SISR (Session 2027)** pour **Mathieu Kaysavuk**, étudiant à **INGETIS Paris**.
 
 > **Site en ligne (HTTPS) :** [https://mhksho.github.io/portfolio-bts-sio-sisr/](https://mhksho.github.io/portfolio-bts-sio-sisr/)  
+> **Site vitrine SAS SUVAI (HTTPS) :** [https://mhksho.github.io/suvai-restaurant/](https://mhksho.github.io/suvai-restaurant/)  
 > **GitHub :** [https://github.com/mhkSHO](https://github.com/mhkSHO)  
 > **Email :** [kaysavukmathieu6@outlook.com](mailto:kaysavukmathieu6@outlook.com)  
 > **Téléphone :** [07 49 51 09 21](tel:+33749510921)
 
 ---
 
-## Sections du portfolio
+## Structure du portfolio (Synoptique officiel — 7 sections)
 
-1. **Accueil (`#accueil`)** : présentation rapide, badges de spécialités (*Infrastructure & Réseaux*, *Administration Systèmes*, *Support IT N1/N2*) et accès directs.
-2. **Présentation (`#presentation`)** : 4 cartes d'identité, bloc *À propos de moi*, frise du parcours académique (BTS SIO SISR, 1re année BTS CIM, Bac STI2D ITEC) et certifications vérifiées :
-   - **CNIL — L'Atelier RGPD** (6/6 modules validés, scores 84 % à 100 %, attestations officielles consultables dans `docs/certifications/`).
-   - **ANSSI — MOOC SecNumacadémie** (Modules 1 & 2 validés à 92 %, justificatif consultable).
-   - **Cisco Networking Academy** (*Introduction à la cybersécurité* & *Adressage du réseau et dépannage de base*).
-3. **Mon Stage en Entreprise (`#stage`)** : stage chez **SAS SUVAI** (Tremblay-en-France), environnement technique, 3 missions principales et accès direct au **site vitrine HTTPS du restaurant SUVAI** ([https://mhksho.github.io/suvai-restaurant/](https://mhksho.github.io/suvai-restaurant/)).
-4. **Épreuves BTS SIO — Session 2027 (`#epreuves`)** :
-   - **Épreuve E5** : Tableau de synthèse avec boutons *Ouvrir le PDF* et *Télécharger*.
-   - **Épreuve E6** : onglets interactifs **Réseau** et **Système** avec résumés techniques et fiches PDF téléchargeables.
-5. **Compétences & CV (`#competences`)** : 4 domaines (Réseaux, Systèmes, Virtualisation & Support, Développement & Outils), carte dédiée au CV PDF et expériences complémentaires (*Carrefour Villepinte*, application mobile *Scan Macro*).
-6. **Documentation Technique (`#documentation`)** : procédures et documentations techniques au format PDF en accès direct (sans balise `<iframe>`).
-7. **Veille Technologique (`#veille`)** : sujet *« La sécurisation des infrastructures PME et la stratégie de sauvegarde 3-2-1 »*, méthodologie (Feedly, CERT-FR, Google Alerts) et 3 articles récents (2026) avec modale de synthèse.
-8. **Bilan & Contact (`#contact`)** : bilan des stages en 3 points clés, coordonnées directes et formulaire de contact validé côté navigateur.
-
----
-
-## Choix techniques
-
-- **HTML5, CSS3 & JavaScript pur (Vanilla JS)** : rapide, sans framework ni build obligatoire, facile à maintenir.
-- **Thème sombre professionnel** : bleu nuit (`#0F172A`), cartes ardoise (`#1E293B`), bordures (`#334155`), accents cyan (`#06B6D4`) et texte clair (`#F8FAFC`).
-- **Navigation fluide** : barre fixe avec mise à jour automatique de l'onglet actif au scroll (*ScrollSpy*), `scroll-mt-20` sur chaque section et menu burger mobile.
-- **Zéro `<iframe>`** pour les PDF : cartes propres avec boutons d'ouverture dans un nouvel onglet et de téléchargement direct.
-- **100 % compatible HTTPS** : prêt pour GitHub Pages (`Enforce HTTPS`).
+1. **Accueil & Présentation (`#accueil`) — Bloc oral 10 min** :
+   - Hero + 6 sous-blocs structurés : *Présentation du candidat*, *Présentation du BTS SIO (SISR / SLAM)*, *L'École (INGETIS Paris)*, *L'Entreprise (SAS SUVAI + lien HTTPS vers le site vitrine)*, *Mon rôle dans l'entreprise (3 missions + stack technique)* et *CV à jour (PDF)*.
+2. **Certifications — Option EF3 (`#certifications`)** :
+   - Cartes badges d'organismes certifiants : **Cisco Networking Academy** (2 certifications validées), **CNIL — L'Atelier RGPD** (6/6 modules validés avec attestations officielles), **ANSSI — MOOC SecNumacadémie** (En cours : Modules 1 & 2 validés à 92 % avec justificatif), **Cisco / NDG Linux** (Prévue).
+3. **Épreuves E5 & E6 (`#epreuves`)** :
+   - **Épreuve E5** : Tableau de synthèse (Session 2027) en PDF (sans `<iframe>`).
+   - **Épreuve E6** : 2 onglets interactifs (*Fiche de situation 1 — Réseau* & *Fiche de situation 2 — Système*) avec ouverture/téléchargement PDF.
+4. **Ateliers Pro (`#ateliers`)** :
+   - 4 cartes cliquables ouvrant une modale détaillée (Contexte, Travaux réalisés, Technologies utilisées, Fiche PDF) : **A1 Projet AD**, **A2 Projet GLPI**, **A3 Projet Cyber**, **A4 Projet Cisco**.
+5. **Veille Technologique & Juridique (`#veille`) — Bloc oral 3–4 min** :
+   - Double volet par onglets : **Veille Technologique** (*Cybersécurité des infrastructures PME & sauvegarde 3-2-1* — CERT-FR, IT-Connect, ANSSI) & **Veille Juridique** (*RGPD & CNIL* — 72h, Article 32, Sanctions 2026) + bloc *Outils & Méthodologie* (Feedly, CERT-FR, Portail CNIL, Google Alerts).
+6. **Compétences & Documentation (`#competences`)** :
+   - 4 blocs de compétences (*Réseaux*, *Systèmes*, *Virtualisation & Support*, *Développement & Outils*) + 2 cartes de Documentation technique PDF téléchargeables.
+7. **Bilan & Contact (`#contact`)** :
+   - Bilan des stages en 3 points clés, coordonnées directes, formulaire de contact validé côté navigateur et footer `© 2027 Mathieu Kaysavuk — Portfolio BTS SIO SISR`.
 
 ---
 
-## Structure du projet
+## Architecture technique
+
+- **HTML5, CSS3 & JavaScript pur (Vanilla JS)** — aucune dépendance externe hors Google Fonts HTTPS (`Plus Jakarta Sans`).
+- **Thème sombre professionnel** : `#0F172A`, cartes `#1E293B`, bordures `#334155`, accents cyan `#06B6D4`, texte `#F8FAFC`.
+- **Navigation sans décalage** : classe `scroll-mt-20` sur chaque section et *ScrollSpy* basé sur `getBoundingClientRect().top <= 120`.
+- **Zéro `<iframe>`** pour les PDF : ouverture directe nouvel onglet + téléchargement.
+- **Déploiement HTTPS** : hébergé sur GitHub Pages avec `Enforce HTTPS`.
+
+---
+
+## Fichiers du dépôt
 
 ```text
 portfolio-bts-sio-sisr/
-├── index.html                  # Structure monopage complète (8 sections + modale veille)
-├── style.css                   # Thème sombre professionnel et responsive
-├── script.js                   # ScrollSpy, menu burger, onglets E6, modale veille, formulaire
-├── README.md                   # Documentation du projet
-└── docs/                       # Dossier des documents PDF & attestations
-    ├── certifications/         # Justificatifs officiels (CNIL L'Atelier RGPD & ANSSI SecNumacadémie)
-    ├── e5-synthese.pdf
-    ├── e6-reseau.pdf
-    ├── e6-systeme.pdf
-    ├── cv.pdf
-    ├── doc-serveur-fichiers.pdf
-    └── doc-vlan-routage.pdf
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+└── docs/
+    ├── cv.pdf                       # CV officiel PDF de Mathieu Kaysavuk
+    ├── e5-synthese.pdf              # Tableau de synthèse E5 (Session 2027)
+    ├── e6-reseau.pdf                # Fiche de situation 1 E6 — Réseau
+    ├── e6-systeme.pdf               # Fiche de situation 2 E6 — Système
+    ├── atelier-a1-ad.pdf            # Fiche Atelier A1 — Active Directory
+    ├── atelier-a2-glpi.pdf          # Fiche Atelier A2 — GLPI
+    ├── atelier-a3-cyber.pdf         # Fiche Atelier A3 — Cybersécurité PME
+    ├── doc-serveur-fichiers.pdf     # Documentation Serveur de fichiers & Sauvegardes
+    ├── doc-vlan-routage.pdf         # Procédure VLAN, Trunk 802.1Q & Inter-VLAN
+    └── certifications/              # Attestations officielles CNIL (6/6) & justificatif ANSSI
 ```
-
----
-
-## Remplacer les documents PDF
-
-Des fichiers PDF modèles valides sont inclus dans le dossier `docs/` afin qu'aucun bouton ne renvoie d'erreur 404. Pour publier vos documents définitifs, remplacez-les simplement en conservant les mêmes noms de fichiers puis faites un `git push` sur `main`.
 
 ---
 
